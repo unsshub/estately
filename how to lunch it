@@ -1,0 +1,1 @@
+cd /home/unss/estately && python3 -m http.server 4510

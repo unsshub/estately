@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estately | Claire Vance, Raleigh &amp; Wake County Real Estate</title>
+  <meta name="description" content="Claire Vance helps families buy and sell homes in Cary, Apex, Holly Springs, Wake Forest, and Chapel Hill. Request her free home buyer's guide.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23580816'/%3E%3Cpath d='M9 17.5L18 10L27 17.5' stroke='%23F7F4F0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16.5V25.5H23.5V16.5' stroke='%23BDD1E0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="engine/scrollcraft.css">
+  <link rel="stylesheet" href="config/theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Utility Bar (mirrors Rosa Key direct + office phone strip) -->
+  <div class="utility-bar">
+    <div class="wrap utility-bar__inner">
+      <span class="utility-bar__meta">Claire Vance, Licensed NC Real Estate Broker · Hearthstone Realty Group</span>
+      <div class="utility-bar__links">
+        <a href="tel:+19195550148" data-config-href="realtor.phoneHref" data-config-text="realtor.phoneDisplay">919.555.0148</a>
+        <a href="tel:+19195550190" data-config-href="realtor.officePhoneHref" data-config-text="realtor.officePhoneDisplay">919.555.0190</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap site-header__inner">
+      <a href="#top" class="brand-mark" aria-label="Estately home">
+        <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="var(--brand-burgundy)"/>
+          <path d="M9 17.5L18 10L27 17.5" stroke="#F7F4F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 16.5V25.5H23.5V16.5" stroke="#BDD1E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="16.25" y="20.5" width="3.5" height="5" rx="0.8" fill="#F7F4F0"/>
+        </svg>
+        <span data-config-text="brand.name">Estately</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="#buying">Buying</a></li>
+          <li><a href="#selling">Selling</a></li>
+          <li><a href="#communities">Communities</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <a href="#guide" class="btn btn--primary nav-cta-desktop">Get the free guide</a>
+        <a href="#guide" class="btn btn--primary nav-cta-mobile">Free guide</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero + Personal Introduction -->
+    <section id="top" class="hero" aria-label="Hero" data-sc-act="flow">
+      <div class="hero__bg-plane" aria-hidden="true">
+        <img class="hero__bg-photo" id="heroBgPlane" src="assets/hero-home-bg.jpg" alt="" width="1408" height="768">
+      </div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__content" data-sc-in data-sc-stagger="60">
+          <a href="#local-guide" class="hero__pill">
+            <span class="hero__pill-tag">New</span>
+            <span>The Triangle Weekend Guide is here &rarr;</span>
+          </a>
+
+          <h1 class="h-display h-hero">Room to grow, right here at home.</h1>
+
+          <p class="hero__intro">
+            I help growing families find a home with more breathing room and a layout that makes everyday life feel easier. Let&rsquo;s find the neighborhood and floor plan that fit yours.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#guide" class="btn btn--primary">Get the free buyer&rsquo;s guide</a>
+            <a href="tel:+19195550148" class="btn btn--secondary" data-config-href="realtor.phoneHref">Call or text Claire</a>
+          </div>
+
+          <p class="hero__areas">
+            Serving <strong>Cary, Apex, Holly Springs, Wake Forest, Chapel Hill</strong> and nearby Triangle communities.
+          </p>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="hero__backdrop-plate" id="heroPlate" aria-hidden="true"></div>
+          <figure class="hero__portrait-frame" id="heroPortrait">
+            <img src="assets/hero-realtor.jpg" alt="Claire Vance smiling on the sunlit front porch of a craftsman home" width="864" height="1152">
+          </figure>
+          <div class="hero__caption-card" id="heroCaption">
+            <p class="hero__caption-name" data-config-text="realtor.fullName">Claire Vance</p>
+            <p class="hero__caption-role">Raleigh &amp; Wake County Broker</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Free Buyer's Guide Lead Generation (Icy Blue Highlight Band) -->
+    <section id="guide" class="band band--icy" aria-label="Free buyer's guide" data-sc-act="flow">
+      <div class="wrap guide-grid">
+        <div data-sc-in data-sc-stagger="65">
+          <span class="guide-eyebrow">Free 12-page guide</span>
+          <h2 class="h-display h-section">Buying a home in the Triangle, step by step</h2>
+          <p class="lead" style="margin-top: 1rem;">
+            My free guide walks you through the whole process in plain English, from pre-approval and due diligence to the day you get your keys. Tell me where to send it.
+          </p>
+
+          <div class="guide-preview-card">
+            <div class="guide-booklet" aria-hidden="true">
+              <span class="guide-booklet__kicker">Estately</span>
+              <span class="guide-booklet__title">Triangle Buyer&rsquo;s Guide</span>
+            </div>
+            <div>
+              <p class="guide-preview-meta">12 practical pages with checklists, budgets, and local timelines.</p>
+              <button type="button" class="btn btn--secondary" data-open-guide="buyer">Peek inside</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-sc-in>
+          <h3 class="form-card__title">Where should I send it?</h3>
+          <form class="field-stack" data-demo-form="buyer-guide" novalidate>
+            <div class="field">
+              <label for="bg-name">First name</label>
+              <input id="bg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
+            </div>
+            <div class="field">
+              <label for="bg-email">Email</label>
+              <input id="bg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" name="updates">
+              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--full">Send me the guide</button>
+            <p class="form-footnote">
+              I&rsquo;ll email you the guide and may follow up about your home search.
+              <button type="button" data-open-privacy>Privacy notice</button>
+            </p>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Buying & Selling Sections (Warm Ivory Main Background + White Valuation Form) -->
+    <section class="band band--ivory" aria-label="Buying and selling" data-sc-act="flow">
+      <div class="wrap">
+        <!-- Buying -->
+        <div id="buying" class="journey-block">
+          <div data-sc-in data-sc-stagger="65">
+            <p class="journey-tag">Buying</p>
+            <h2 class="h-display h-section">More space, better flow</h2>
+            <p class="lead" style="margin-top: 1rem;">
+              A sunny kitchen island, a quiet home office, a backyard where everyone can spread out. I&rsquo;ll help you compare neighborhoods honestly and find a home that fits how your household really lives.
+            </p>
+            <div style="margin-top: 1.6rem;">
+              <a href="#contact" class="btn btn--primary">Start your home search</a>
+            </div>
+          </div>
+
+          <figure class="journey-photo" data-sc-reveal="up" data-sc-reveal-at="0.0 0.28">
+            <img src="assets/buying-living.jpg" alt="Bright open-concept craftsman living room and kitchen island bathed in afternoon sunlight" width="1200" height="896">
+          </figure>
+        </div>
+
+        <!-- Selling -->
+        <div id="selling" class="journey-block">
+          <div data-sc-in data-sc-stagger="65">
+            <p class="journey-tag">Selling</p>
+            <h2 class="h-display h-section">Ready for your next chapter</h2>
+            <p class="lead" style="margin-top: 1rem;">
+              Outgrown your current home or planning a move across town? I&rsquo;ll walk you through local pricing, simple prep that actually pays off, and timing so you can sell and move up with clarity.
+            </p>
+          </div>
+
+          <div class="form-card" data-sc-in>
+            <h3 class="form-card__title">What&rsquo;s my home worth?</h3>
+            <form class="field-stack" data-demo-form="home-worth" novalidate>
+              <div class="field">
+                <label for="hv-street">Street address</label>
+                <input id="hv-street" name="street" type="text" autocomplete="street-address" required placeholder="412 Oakview Lane">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="hv-city">City</label>
+                  <input id="hv-city" name="city" type="text" autocomplete="address-level2" required placeholder="Cary">
+                </div>
+                <div class="field">
+                  <label for="hv-zip">ZIP code</label>
+                  <input id="hv-zip" name="zip" type="text" autocomplete="postal-code" required placeholder="27511">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="hv-first">First name</label>
+                  <input id="hv-first" name="firstName" type="text" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                  <label for="hv-last">Last name</label>
+                  <input id="hv-last" name="lastName" type="text" autocomplete="family-name" required>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="hv-email">Email</label>
+                  <input id="hv-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="hv-phone">Phone (optional)</label>
+                  <input id="hv-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+              </div>
+
+              <fieldset class="timeline-pills">
+                <legend>When are you thinking of selling?</legend>
+                <div class="pill-option">
+                  <input id="tl-3" type="radio" name="timeline" value="In the next 3 months" checked>
+                  <label for="tl-3">In the next 3 months</label>
+                </div>
+                <div class="pill-option">
+                  <input id="tl-6" type="radio" name="timeline" value="3 to 6 months">
+                  <label for="tl-6">3 to 6 months</label>
+                </div>
+                <div class="pill-option">
+                  <input id="tl-12" type="radio" name="timeline" value="6 to 12 months">
+                  <label for="tl-12">6 to 12 months</label>
+                </div>
+                <div class="pill-option">
+                  <input id="tl-curious" type="radio" name="timeline" value="Just curious">
+                  <label for="tl-curious">Just curious</label>
+                </div>
+              </fieldset>
+
+              <button type="button" class="note-toggle" id="noteToggle" aria-expanded="false">+ Add a note</button>
+              <div class="field note-field" id="noteField" hidden>
+                <label for="hv-note">Anything I should know?</label>
+                <textarea id="hv-note" name="note" rows="2" placeholder="Recent renovations, timing goals, or questions"></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" name="updates">
+                <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--full">Request free market analysis</button>
+              <p class="form-footnote">
+                I&rsquo;ll reply personally with a local market analysis of your home. It is not a formal appraisal.
+                <button type="button" data-open-privacy>Privacy notice</button>
+              </p>
+              <div class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Educational Buying-Process Timeline (THE PEAK - White Ground) -->
+    <section id="process" class="band band--white process-band" aria-label="The nine steps from first call to keys" data-sc-act="flow">
+      <div class="wrap process-grid">
+        <div class="process-sticky" data-sc-in>
+          <h2 class="h-display h-section">Nine steps from first call to keys</h2>
+          <p class="lead" style="margin-top: 1rem;">
+            Every home purchase follows the same steady path. Here is how we walk through each milestone together so nothing feels rushed or unexpected.
+          </p>
+          <div class="process-progress-pill" aria-live="polite">
+            <span class="process-progress-dot" aria-hidden="true"></span>
+            <span id="processStepReadout">Step 1 of 9 · Find the right agent</span>
+          </div>
+        </div>
+
+        <div>
+          <ol class="path-steps" id="pathSteps" aria-label="Nine steps to buying a home">
+            <div class="path-fill" aria-hidden="true"></div>
+            <li class="path-step is-active" data-step-title="Find the right agent">
+              <b class="path-step-num" aria-hidden="true">1</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Find the right agent</span>
+                <p class="path-step-desc">We sit down for a relaxed conversation about your goals, neighborhoods, and ideal timeline.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Prepare your finances">
+              <b class="path-step-num" aria-hidden="true">2</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Prepare your finances</span>
+                <p class="path-step-desc">Clarify your comfortable monthly payment, down payment plan, and closing cost range.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Get pre-approved">
+              <b class="path-step-num" aria-hidden="true">3</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Get pre-approved</span>
+                <p class="path-step-desc">Connect with a responsive local lender so your offer carries weight the moment you find the right home.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Start home shopping">
+              <b class="path-step-num" aria-hidden="true">4</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Start home shopping</span>
+                <p class="path-step-desc">Tour homes in person with honest feedback on layout, light, condition, and long-term neighborhood value.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Make an offer">
+              <b class="path-step-num" aria-hidden="true">5</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Make an offer</span>
+                <p class="path-step-desc">Craft a clear, competitive offer backed by recent comparable sales and smart due diligence terms.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Order an inspection">
+              <b class="path-step-num" aria-hidden="true">6</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Order an inspection</span>
+                <p class="path-step-desc">Bring in a thorough licensed inspector to evaluate the roof, structure, systems, and needed repairs.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Order an appraisal">
+              <b class="path-step-num" aria-hidden="true">7</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Order an appraisal</span>
+                <p class="path-step-desc">Your lender verifies the home&rsquo;s market value while underwriting finalizes your loan commitment.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Schedule the move">
+              <b class="path-step-num" aria-hidden="true">8</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Schedule the move</span>
+                <p class="path-step-desc">Set up utilities, homeowners insurance, movers, and our final walk-through before signing day.</p>
+              </div>
+            </li>
+            <li class="path-step" data-step-title="Close on your home">
+              <b class="path-step-num" aria-hidden="true">9</b>
+              <div class="path-step__body">
+                <span class="path-step-label">Close on your home</span>
+                <p class="path-step-desc">Sign closing documents with your closing attorney, record the deed, and welcome home.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="closing-timeline" id="closingTimeline">
+            <h3 class="closing-timeline__title">After your offer is accepted</h3>
+            <div class="tl-bar">
+              <div class="tl-bar__fill" aria-hidden="true"></div>
+              <div class="tl-bar__cells">
+                <div class="tl-cell">
+                  <p class="tl-cell__days">Day 1 to 10</p>
+                  <p class="tl-cell__name">Due diligence period</p>
+                </div>
+                <div class="tl-cell">
+                  <p class="tl-cell__days">Day 10 to 15</p>
+                  <p class="tl-cell__name">Appraisal returns</p>
+                </div>
+                <div class="tl-cell">
+                  <p class="tl-cell__days">Day 15 to 25</p>
+                  <p class="tl-cell__name">Financing &amp; repairs</p>
+                </div>
+                <div class="tl-cell">
+                  <p class="tl-cell__days">Day 25 to 30</p>
+                  <p class="tl-cell__name">Final walk-through</p>
+                </div>
+                <div class="tl-cell">
+                  <p class="tl-cell__days">Day 30</p>
+                  <p class="tl-cell__name">Closing day</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Local Communities (Icy Blue Highlight Band + Interactive SVG Map) -->
+    <section id="communities" class="band band--icy" aria-label="Communities" data-sc-act="flow">
+      <div class="wrap">
+        <div class="communities-header" data-sc-in>
+          <h2 class="h-display h-section">Where I work</h2>
+          <p class="lead" style="margin-top: 0.9rem;">
+            The five communities I know best across the Triangle. I also help families in neighboring towns, so if yours is not listed, <a href="#contact" style="color: var(--brand-burgundy); font-weight: 700;">just ask</a>.
+          </p>
+        </div>
+
+        <div class="communities-layout">
+          <div class="map-card" data-sc-in>
+            <svg class="region-map" viewBox="0 0 460 340" role="img" aria-label="Interactive map of Raleigh and Wake County communities">
+              <!-- Soft regional ground & Falls/Jordan lake shapes -->
+              <rect width="460" height="340" fill="#F7F4F0"/>
+              <path d="M295 45 C325 58, 355 52, 385 68 C395 82, 372 95, 345 92 C315 88, 290 72, 295 45 Z" fill="#BDD1E0" opacity="0.85"/>
+              <path d="M90 225 C115 215, 138 232, 132 268 C122 292, 92 288, 84 260 Z" fill="#BDD1E0" opacity="0.85"/>
+
+              <!-- Subtle highway corridors -->
+              <path d="M40 165 Q175 155 290 190 T430 160" fill="none" stroke="#91AEC7" stroke-width="2.5" stroke-dasharray="5 5"/>
+              <path d="M165 320 Q235 235 315 170 T405 55" fill="none" stroke="#91AEC7" stroke-width="2.5"/>
+              <path d="M190 120 Q260 115 325 180 Q345 245 255 295" fill="none" stroke="#91AEC7" stroke-width="1.8" opacity="0.7"/>
+
+              <!-- Reference markers -->
+              <text x="305" y="198" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#554046">Downtown Raleigh</text>
+              <circle cx="315" cy="182" r="4" fill="#554046" opacity="0.55"/>
+              <text x="310" y="75" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">Falls Lake</text>
+              <text x="86" y="258" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">Jordan Lake</text>
+
+              <!-- Interactive Town Pins -->
+              <g class="map-pin is-selected" data-town-pin="cary" tabindex="0" role="button" aria-label="Select Cary">
+                <circle class="map-pin__ring" cx="252" cy="182" r="20"/>
+                <circle class="map-pin__dot" cx="252" cy="182" r="8"/>
+                <text class="map-pin__label" x="252" y="164" text-anchor="middle">Cary</text>
+              </g>
+              <g class="map-pin" data-town-pin="apex" tabindex="0" role="button" aria-label="Select Apex">
+                <circle class="map-pin__ring" cx="204" cy="222" r="20"/>
+                <circle class="map-pin__dot" cx="204" cy="222" r="8"/>
+                <text class="map-pin__label" x="184" y="226" text-anchor="end">Apex</text>
+              </g>
+              <g class="map-pin" data-town-pin="holly-springs" tabindex="0" role="button" aria-label="Select Holly Springs">
+                <circle class="map-pin__ring" cx="218" cy="274" r="20"/>
+                <circle class="map-pin__dot" cx="218" cy="274" r="8"/>
+                <text class="map-pin__label" x="234" y="278" text-anchor="start">Holly Springs</text>
+              </g>
+              <g class="map-pin" data-town-pin="wake-forest" tabindex="0" role="button" aria-label="Select Wake Forest">
+                <circle class="map-pin__ring" cx="368" cy="96" r="20"/>
+                <circle class="map-pin__dot" cx="368" cy="96" r="8"/>
+                <text class="map-pin__label" x="368" y="122" text-anchor="middle">Wake Forest</text>
+              </g>
+              <g class="map-pin" data-town-pin="chapel-hill" tabindex="0" role="button" aria-label="Select Chapel Hill">
+                <circle class="map-pin__ring" cx="118" cy="146" r="20"/>
+                <circle class="map-pin__dot" cx="118" cy="146" r="8"/>
+                <text class="map-pin__label" x="118" y="128" text-anchor="middle">Chapel Hill</text>
+              </g>
+            </svg>
+            <p class="map-caption">Select any town on the map or list to see local commute times and neighborhood character.</p>
+          </div>
+
+          <div class="town-list" id="townList">
+            <button type="button" class="town-btn is-selected" data-town-btn="cary" aria-expanded="true">
+              <span class="town-btn__top">
+                <span class="town-btn__name">Cary</span>
+                <span class="town-btn__county">Wake County</span>
+              </span>
+              <div class="town-btn__detail">
+                <p style="margin:0;">Tree-lined greenways, walkable Downtown Cary Park, strong public schools, and established neighborhoods close to Research Triangle Park.</p>
+                <div class="town-btn__meta">
+                  <span>15 min to RTP</span>
+                  <span>20 min to Downtown Raleigh</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="town-btn" data-town-btn="apex" aria-expanded="false">
+              <span class="town-btn__top">
+                <span class="town-btn__name">Apex</span>
+                <span class="town-btn__county">Wake County</span>
+              </span>
+              <div class="town-btn__detail">
+                <p style="margin:0;">Known as the Peak of Good Living, with a brick-lined historic downtown on Salem Street, welcoming neighborhoods, and quick access to US-1 and I-540.</p>
+                <div class="town-btn__meta">
+                  <span>20 min to RTP</span>
+                  <span>22 min to Downtown Raleigh</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="town-btn" data-town-btn="holly-springs" aria-expanded="false">
+              <span class="town-btn__top">
+                <span class="town-btn__name">Holly Springs</span>
+                <span class="town-btn__county">Wake County</span>
+              </span>
+              <div class="town-btn__detail">
+                <p style="margin:0;">Newer craftsman communities, spacious backyards, Bass Lake Park trails, and a growing local dining and farmers market scene.</p>
+                <div class="town-btn__meta">
+                  <span>28 min to RTP</span>
+                  <span>25 min to Downtown Raleigh</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="town-btn" data-town-btn="wake-forest" aria-expanded="false">
+              <span class="town-btn__top">
+                <span class="town-btn__name">Wake Forest</span>
+                <span class="town-btn__county">Wake County</span>
+              </span>
+              <div class="town-btn__detail">
+                <p style="margin:0;">Historic front-porch streets, Falls Lake recreation nearby, and a lively Saturday farmers market north of the beltline.</p>
+                <div class="town-btn__meta">
+                  <span>30 min to RTP</span>
+                  <span>24 min to Downtown Raleigh</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="town-btn" data-town-btn="chapel-hill" aria-expanded="false">
+              <span class="town-btn__top">
+                <span class="town-btn__name">Chapel Hill</span>
+                <span class="town-btn__county">Orange County</span>
+              </span>
+              <div class="town-btn__detail">
+                <p style="margin:0;">Stone walls, mature hardwoods, vibrant arts and dining near Franklin Street, and quiet wooded neighborhoods with timeless architecture.</p>
+                <div class="town-btn__meta">
+                  <span>18 min to RTP</span>
+                  <span>32 min to Downtown Raleigh</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Local Guides & Resources (Deep Burgundy Anchor Band) -->
+    <section id="local-guide" class="band band--burgundy section--dark" aria-label="The Triangle Weekend Guide" data-sc-act="flow">
+      <div class="wrap guide-grid">
+        <div data-sc-in data-sc-stagger="65">
+          <span class="guide-eyebrow">New seasonal edition</span>
+          <h2 class="h-display h-section">The Triangle Weekend &amp; Neighborhood Guide</h2>
+          <p class="lead" style="margin-top: 1rem;">
+            My free local guide to everyday life around Cary, Apex, and neighboring towns: where I grab coffee, favorite parks and greenways, and the seasonal events worth putting on your calendar.
+          </p>
+
+          <div class="guide-preview-card">
+            <div class="guide-booklet" aria-hidden="true">
+              <span class="guide-booklet__kicker">Local</span>
+              <span class="guide-booklet__title">Weekend Guide</span>
+            </div>
+            <div>
+              <p class="guide-preview-meta">Local coffee shops, parks, patios, and family events.</p>
+              <button type="button" class="btn btn--icy" data-open-guide="local">Peek inside</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-sc-in>
+          <h3 class="form-card__title">Where should I send it?</h3>
+          <form class="field-stack" data-demo-form="local-guide" novalidate>
+            <div class="field">
+              <label for="lg-name">First name</label>
+              <input id="lg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
+            </div>
+            <div class="field">
+              <label for="lg-email">Email</label>
+              <input id="lg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" name="updates">
+              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--full">Send me the weekend guide</button>
+            <p class="form-footnote">
+              I&rsquo;ll email you the seasonal guide and may follow up about real estate in the area.
+              <button type="button" data-open-privacy>Privacy notice</button>
+            </p>
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Realtor Biography (White Ground) -->
+    <section id="about" class="band band--white" aria-label="About Claire" data-sc-act="flow">
+      <div class="wrap bio-grid">
+        <figure class="bio-portrait" data-sc-in>
+          <img src="assets/about-claire.jpg" alt="Claire Vance smiling warmly in natural afternoon light" width="656" height="828">
+        </figure>
+
+        <div data-sc-in data-sc-stagger="65">
+          <blockquote class="bio-quote">
+            &ldquo;Good guidance starts with listening well, staying steady when timelines tighten, and explaining every option clearly.&rdquo;
+          </blockquote>
+          <h2 class="h-display h-section">Hi, I&rsquo;m Claire.</h2>
+          <p class="bio-text">
+            I&rsquo;m a longtime Triangle resident, neighbor, and licensed North Carolina real estate broker with Hearthstone Realty Group. After years of helping families relocate, move up, and settle into new chapters, I built Estately around a simple promise: no pressure, no jargon, and honest local advice.
+          </p>
+          <p class="bio-text">
+            Whether it is your first home or your fifth, I walk with you from our very first coffee chat through closing day so you always know what is happening and why.
+          </p>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="bio-social" data-config-href="realtor.instagramUrl">
+            Follow along on Instagram <span data-config-text="realtor.instagramHandle">@claire.estately</span> &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Local Community Group Callout (Icy Blue Highlight Band) -->
+    <section class="band band--icy" aria-label="Local community group" data-sc-act="flow">
+      <div class="wrap community-callout" data-sc-in>
+        <div>
+          <h2 class="h-display h-section">Looking for things to do around here?</h2>
+          <p class="lead" style="margin-top: 0.75rem;">
+            Join my local community group, <strong>Triangle Families: Weekends, Parks &amp; Local Favorites</strong>, for neighborhood outings, seasonal events, and new spots to try.
+          </p>
+        </div>
+        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-config-href="realtor.facebookGroupUrl">
+          Join the local group
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. Contact Section (Warm Ivory Main Background + White Cards) -->
+    <section id="contact" class="band band--ivory" aria-label="Contact" data-sc-act="flow">
+      <div class="wrap">
+        <div data-sc-in>
+          <h2 class="h-display h-section">Let&rsquo;s talk</h2>
+          <p class="lead" style="margin-top: 0.75rem;">
+            Thinking about buying or selling, or simply have a question about a neighborhood? Call, text, or email me anytime.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-sc-in data-sc-stagger="60">
+          <a href="tel:+19195550148" class="contact-card" data-config-href="realtor.phoneHref">
+            <span class="contact-card__label">Call or text</span>
+            <span class="contact-card__value" data-config-text="realtor.phoneDisplay">919.555.0148</span>
+            <span class="contact-card__sub" data-config-text="realtor.fullName">Claire Vance</span>
+          </a>
+
+          <a href="mailto:claire@estately.homes" class="contact-card">
+            <span class="contact-card__label">Email</span>
+            <span class="contact-card__value" data-config-text="realtor.email">claire@estately.homes</span>
+            <span class="contact-card__sub">Direct inbox</span>
+          </a>
+
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="contact-card" data-config-href="realtor.instagramUrl">
+            <span class="contact-card__label">Instagram</span>
+            <span class="contact-card__value" data-config-text="realtor.instagramHandle">@claire.estately</span>
+            <span class="contact-card__sub">Local homes &amp; tips</span>
+          </a>
+
+          <a href="tel:+19195550190" class="contact-card" data-config-href="realtor.officePhoneHref">
+            <span class="contact-card__label">Brokerage</span>
+            <span class="contact-card__value" data-config-text="realtor.officePhoneDisplay">919.555.0190</span>
+            <span class="contact-card__sub" data-config-text="brand.brokerage">Hearthstone Realty Group</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer (Deep Burgundy Ground) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-mark footer-brand">
+            <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#F7F4F0"/>
+              <path d="M9 17.5L18 10L27 17.5" stroke="#580816" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.5 16.5V25.5H23.5V16.5" stroke="#7A2034" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="16.25" y="20.5" width="3.5" height="5" rx="0.8" fill="#580816"/>
+            </svg>
+            <span data-config-text="brand.name">Estately</span>
+          </a>
+          <p class="footer-note">
+            Claire Vance, Licensed NC Real Estate Broker · Hearthstone Realty Group · Serving Raleigh, Cary, Apex, Holly Springs, Wake Forest, and Chapel Hill.
+          </p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#buying">Buying</a></li>
+          <li><a href="#selling">Selling</a></li>
+          <li><a href="#communities">Communities</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="tel:+19195550148" data-config-href="realtor.phoneHref" data-config-text="realtor.phoneDisplay">919.555.0148</a></li>
+          <li><a href="tel:+19195550190" data-config-href="realtor.officePhoneHref" data-config-text="realtor.officePhoneDisplay">919.555.0190</a></li>
+          <li><button type="button" data-open-privacy>Privacy notice</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Estately · Equal Housing Opportunity</span>
+        <span>Reusable realtor architecture powered by centralized theme tokens.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive "Peek Inside" Guide Reader Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="guideModalTitle">Inside the guide</h3>
+        <button type="button" class="modal-close" id="guideModalClose" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="spread-sheet" id="spreadSheet">
+          <p class="spread-label" id="spreadLabel"></p>
+          <h4 class="spread-heading" id="spreadHeading"></h4>
+          <p class="spread-text" id="spreadText"></p>
+          <ul class="spread-bullets" id="spreadBullets"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" id="spreadPrev">Previous</button>
+        <div class="spread-dots" id="spreadDots" role="tablist" aria-label="Guide pages"></div>
+        <button type="button" class="btn btn--primary" id="spreadNext">Next page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Notice Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="privacyModalTitle">Privacy Notice</h3>
+        <button type="button" class="modal-close" id="privacyModalClose" aria-label="Close privacy notice">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          When you request a buyer&rsquo;s guide, seasonal local guide, or complimentary home market analysis, your contact information is used only to deliver what you requested and answer your real estate questions.
+        </p>
+        <p style="margin-bottom:0; color: var(--ink-muted);">
+          Your details are never sold to third-party lead brokers or call centers. You can unsubscribe from optional market updates at any time with a single click or reply.
+        </p>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn--primary" id="privacyDone">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config/site-config.js"></script>
+  <script src="engine/scrollcraft.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
