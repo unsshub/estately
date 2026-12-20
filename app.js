@@ -18,20 +18,44 @@
     window.ScrollCraft.mount(document.body);
   }
 
-  // 2. Reusable config hydration helper
+  // 2. Reusable config hydration helper (with single-source JSON sync)
   function getByPath(obj, path) {
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
   }
 
-  document.querySelectorAll("[data-config-text]").forEach((el) => {
-    const val = getByPath(cfg, el.getAttribute("data-config-text"));
-    if (typeof val === "string") el.textContent = val;
-  });
+  function applyConfigBindings(sourceCfg) {
+    document.querySelectorAll("[data-config-text]").forEach((el) => {
+      const val = getByPath(sourceCfg, el.getAttribute("data-config-text"));
+      if (typeof val === "string") el.textContent = val;
+    });
 
-  document.querySelectorAll("[data-config-href]").forEach((el) => {
-    const val = getByPath(cfg, el.getAttribute("data-config-href"));
-    if (typeof val === "string") el.setAttribute("href", val);
-  });
+    document.querySelectorAll("[data-config-href]").forEach((el) => {
+      const val = getByPath(sourceCfg, el.getAttribute("data-config-href"));
+      if (typeof val === "string") el.setAttribute("href", val);
+    });
+  }
+
+  applyConfigBindings(cfg);
+
+  if (typeof window.fetch === "function") {
+    window
+      .fetch("config/client-config.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((jsonCfg) => {
+        if (!jsonCfg || typeof jsonCfg !== "object") return;
+        Object.assign(cfg, {
+          clientId: jsonCfg.clientId || cfg.clientId,
+          siteUrl: jsonCfg.siteUrl || cfg.siteUrl,
+          brand: Object.assign({}, cfg.brand, jsonCfg.brand),
+          realtor: Object.assign({}, cfg.realtor, jsonCfg.realtor),
+          leadMagnets: jsonCfg.leadMagnets || cfg.leadMagnets
+        });
+        applyConfigBindings(cfg);
+      })
+      .catch(() => {
+        // Static fallback from config/site-config.js remains active
+      });
+  }
 
   // 3. Mobile navigation drawer
   const header = document.getElementById("siteHeader");
@@ -315,7 +339,157 @@
     }
   });
 
-  // 9. Accessible Form Handling with Friendly Confirmation
+  // 9. PDF Lead Magnet Forms (Server-side Resend + Lead Storage + Auto Download)
+  const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+  function setFeedback(feedbackEl, { isError = false, heading = "", message = "", downloadUrl = "", downloadFilename = "" }) {
+    if (!feedbackEl) return;
+    feedbackEl.innerHTML = "";
+    feedbackEl.classList.remove("is-error", "is-visible");
+    if (isError) feedbackEl.classList.add("is-error");
+
+    if (heading) {
+      const h = document.createElement("span");
+      h.className = "form-feedback__heading";
+      h.textContent = heading;
+      feedbackEl.appendChild(h);
+    }
+
+    if (message) {
+      const b = document.createElement("span");
+      b.className = "form-feedback__body";
+      b.textContent = message;
+      feedbackEl.appendChild(b);
+    }
+
+    if (downloadUrl) {
+      const a = document.createElement("a");
+      a.className = "btn btn--primary form-feedback__download-btn";
+      a.href = downloadUrl;
+      if (downloadFilename) a.setAttribute("download", downloadFilename);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Download Your Free Guide (PDF)";
+      feedbackEl.appendChild(a);
+    }
+
+    feedbackEl.classList.add("is-visible");
+  }
+
+  document.querySelectorAll("[data-lead-magnet-form]").forEach((form) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const feedback = form.querySelector(".form-feedback");
+    const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : "Send me the guide";
+    let isSubmitting = false;
+    let startedAt = Date.now();
+
+    function setLoadingState(loading, customLabel) {
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle("is-loading", loading);
+      submitBtn.setAttribute("aria-busy", String(loading));
+      if (loading) {
+        submitBtn.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span>Preparing your guide...';
+      } else {
+        submitBtn.textContent = customLabel || defaultBtnText;
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const emailInput = form.querySelector("[name='email']");
+      const nameInput = form.querySelector("[name='firstName']");
+      const updatesInput = form.querySelector("[name='updates']");
+      const honeypotInput = form.querySelector("[name='website']");
+
+      const firstName = nameInput ? nameInput.value.trim() : "";
+      if (!firstName) {
+        setFeedback(feedback, {
+          isError: true,
+          message: "Please enter your name."
+        });
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email || !EMAIL_PATTERN.test(email)) {
+        setFeedback(feedback, {
+          isError: true,
+          message: "Please enter a valid email address."
+        });
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      setLoadingState(true);
+      setFeedback(feedback, {
+        isError: false,
+        message: "Preparing your guide..."
+      });
+
+      const payload = {
+        email,
+        firstName,
+        marketingOptIn: Boolean(updatesInput && updatesInput.checked),
+        leadMagnetId: form.getAttribute("data-lead-magnet-form") || "buyer-guide",
+        website: honeypotInput ? honeypotInput.value : "",
+        startedAt
+      };
+
+      try {
+        const response = await window.fetch("/api/lead-magnet", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+
+        if (!response.ok || !data || !data.ok) {
+          const msg =
+            (data && data.message) ||
+            "We couldn't send your guide right now. Please try again.";
+          setFeedback(feedback, { isError: true, message: msg });
+          setLoadingState(false, data && data.retryable ? "Retry sending guide" : defaultBtnText);
+          isSubmitting = false;
+          return;
+        }
+
+        setFeedback(feedback, {
+          isError: false,
+          heading: data.heading || "Your guide is ready!",
+          message:
+            data.message ||
+            "We've sent a copy with the download link to your email. You can also download it right now below.",
+          downloadUrl: data.downloadUrl,
+          downloadFilename: data.downloadFilename
+        });
+
+        form.reset();
+        startedAt = Date.now();
+        setLoadingState(false, defaultBtnText);
+      } catch {
+        setFeedback(feedback, {
+          isError: true,
+          message: "We couldn't send your guide right now. Please try again."
+        });
+        setLoadingState(false, defaultBtnText);
+      } finally {
+        isSubmitting = false;
+      }
+    });
+  });
+
+  // 10. Non-PDF Demo Forms (Home Worth)
   document.querySelectorAll("[data-demo-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -325,17 +499,11 @@
         return;
       }
 
-      const kind = form.getAttribute("data-demo-form");
       const firstName = (form.querySelector("[name='firstName']") || {}).value || "there";
+      const realtorFirstName = (cfg.realtor && cfg.realtor.firstName) || "Claire";
 
       if (feedback) {
-        if (kind === "buyer-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of The Triangle Home Buyer's Guide is on its way to your inbox.`;
-        } else if (kind === "local-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of The Triangle Weekend Guide is on its way.`;
-        } else {
-          feedback.textContent = `Thank you, ${firstName}! Claire received your home details and will reply personally with your local market analysis.`;
-        }
+        feedback.textContent = `Thank you, ${firstName}! ${realtorFirstName} received your home details and will reply personally with your local market analysis.`;
         feedback.classList.add("is-visible");
       }
 

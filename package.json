@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/lead-magnet.test.js",
+    "build": "node -e \"require('./lib/config').loadClientConfig(); console.log('Config OK');\" && node --check app.js && node --check config/site-config.js && node --check api/lead-magnet.js && node --check lib/config.js && node --check lib/validation.js && node --check lib/pdf.js && node --check lib/lead-store.js && node --check lib/email.js && echo 'Build verification passed'"
   },
   "keywords": [],
   "author": "",
