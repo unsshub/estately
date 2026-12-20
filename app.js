@@ -33,6 +33,16 @@
     if (typeof val === "string") el.setAttribute("href", val);
   });
 
+  document.querySelectorAll("[data-config-src]").forEach((el) => {
+    const val = getByPath(cfg, el.getAttribute("data-config-src"));
+    if (typeof val === "string") el.setAttribute("src", val);
+  });
+
+  document.querySelectorAll("[data-config-alt]").forEach((el) => {
+    const val = getByPath(cfg, el.getAttribute("data-config-alt"));
+    if (typeof val === "string") el.setAttribute("alt", val);
+  });
+
   // 3. Mobile navigation drawer
   const header = document.getElementById("siteHeader");
   const navToggle = document.getElementById("navToggle");
@@ -328,13 +338,17 @@
       const kind = form.getAttribute("data-demo-form");
       const firstName = (form.querySelector("[name='firstName']") || {}).value || "there";
 
+      const buyerGuideTitle = (cfg.buyerGuide && cfg.buyerGuide.title) || "the Home Buyer's Guide";
+      const localGuideTitle = (cfg.localGuide && cfg.localGuide.title) || "the Weekend Guide";
+      const realtorFirstName = (cfg.realtor && cfg.realtor.firstName) || "Your agent";
+
       if (feedback) {
         if (kind === "buyer-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of The Triangle Home Buyer's Guide is on its way to your inbox.`;
+          feedback.textContent = `Thanks, ${firstName}! Your copy of ${buyerGuideTitle} is on its way to your inbox.`;
         } else if (kind === "local-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of The Triangle Weekend Guide is on its way.`;
+          feedback.textContent = `Thanks, ${firstName}! Your copy of ${localGuideTitle} is on its way.`;
         } else {
-          feedback.textContent = `Thank you, ${firstName}! Claire received your home details and will reply personally with your local market analysis.`;
+          feedback.textContent = `Thank you, ${firstName}! ${realtorFirstName} received your home details and will reply personally with your local market analysis.`;
         }
         feedback.classList.add("is-visible");
       }

@@ -9,28 +9,29 @@ window.ESTATELY_CONFIG = {
   brand: {
     name: "Estately",
     tagline: "Personal residential real estate guidance",
-    brokerage: "Hearthstone Realty Group",
-    regionLabel: "Raleigh & Wake County, North Carolina",
+    brokerage: "Exchange Real Estate",
+    license: "DRE#2094201",
+    regionLabel: "Fresno & Central Valley, California",
     copyrightYear: "2026"
   },
   realtor: {
-    fullName: "Claire Vance",
-    firstName: "Claire",
-    title: "Licensed NC Real Estate Broker",
-    phoneDisplay: "919.555.0148",
-    phoneHref: "tel:+19195550148",
-    officePhoneDisplay: "919.555.0190",
-    officePhoneHref: "tel:+19195550190",
-    email: "claire@estately.homes",
-    instagramHandle: "@claire.estately",
-    instagramUrl: "https://instagram.com/",
-    facebookGroupName: "Triangle Families: Weekends, Parks & Local Favorites",
-    facebookGroupUrl: "https://facebook.com/"
+    fullName: "Sarah Turner",
+    firstName: "Sarah",
+    title: "Real Estate Professional",
+    statsLine: "150+ Transactions · $59M+ Sold",
+    phoneDisplay: "(559) 660-9876",
+    phoneHref: "tel:+15596609876",
+    email: "sarahturner.realestate@gmail.com",
+    emailHref: "mailto:sarahturner.realestate@gmail.com",
+    instagramHandle: "@sarahmarg_turner",
+    instagramUrl: "https://www.instagram.com/sarahmarg_turner/",
+    threadsHandle: "@sarahmarg_turner",
+    threadsUrl: "https://www.threads.com/@sarahmarg_turner"
   },
   photography: {
     heroPortrait: {
-      src: "assets/hero-realtor.jpg",
-      alt: "Claire Vance smiling on the sunlit front porch of a craftsman home"
+      src: "assets/sarah-turner-hero.jpg",
+      alt: "Sarah Turner smiling on the sunlit front porch of a craftsman home"
     },
     heroBackdrop: {
       src: "assets/hero-home-bg.jpg",
@@ -41,12 +42,12 @@ window.ESTATELY_CONFIG = {
       alt: "Bright open-concept craftsman living room and kitchen island bathed in afternoon sunlight"
     },
     aboutPortrait: {
-      src: "assets/about-claire.jpg",
-      alt: "Claire Vance smiling warmly in natural afternoon light"
+      src: "assets/sarah-turner-about.jpg",
+      alt: "Sarah Turner smiling warmly in natural afternoon light"
     }
   },
   buyerGuide: {
-    title: "The Triangle Home Buyer's Guide",
+    title: "The Fresno & Central Valley Home Buyer's Guide",
     pages: [
       {
         label: "Page 1 of 12",
@@ -61,17 +62,17 @@ window.ESTATELY_CONFIG = {
       {
         label: "Page 5 of 12",
         heading: "Walking a home with clear eyes",
-        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, drainage, and neighborhood resale matter far more.",
+        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, HVAC condition, and neighborhood resale matter far more.",
         bullets: [
           "Room-by-room walkthrough checklist for busy showings",
           "Red flags vs. simple weekend fixes",
-          "How North Carolina due diligence fees actually work"
+          "How California inspection, loan, and appraisal contingencies work"
         ]
       },
       {
         label: "Page 10 of 12",
         heading: "From accepted offer to keys in hand",
-        body: "A plain-English calendar of every milestone during your 30-day contract period so you never wonder what comes next or who to call.",
+        body: "A plain-English calendar of every milestone during your 30-day escrow period so you never wonder what comes next or who to call.",
         bullets: [
           "Inspection, repair requests, and appraisal checkpoints",
           "Final walk-through list for the morning of closing",
@@ -81,90 +82,90 @@ window.ESTATELY_CONFIG = {
     ]
   },
   localGuide: {
-    title: "The Triangle Weekend & Neighborhood Guide",
+    title: "The Fresno & Central Valley Weekend Guide",
     pages: [
       {
         label: "Part 1 · Coffee & Morning Walks",
         heading: "Saturday mornings around town",
-        body: "My favorite neighborhood bakeries, greenway trailheads, and shady playgrounds across Cary, Apex, and Holly Springs.",
+        body: "Favorite neighborhood coffee spots, river trailheads, and shady parks across Fresno, Clovis, and nearby Central Valley communities.",
         bullets: [
-          "Best pastry counters within five minutes of Bond Park",
-          "Stroller-friendly greenway loops with easy parking",
-          "Farmers markets worth setting an alarm for"
+          "Morning walks along the San Joaquin River Parkway and Woodward Park",
+          "Local bakeries and coffee roasters worth the weekend stop",
+          "Certified farmers markets across Fresno and Old Town Clovis"
         ]
       },
       {
         label: "Part 2 · Dinner & Local Shops",
-        heading: "Easy weeknight spots and porches",
-        body: "Patio restaurants where families feel welcome, independent bookshops, and the downtown streets that come alive on Friday nights.",
+        heading: "Easy weeknight spots and patios",
+        body: "Neighborhood restaurants where families feel welcome, independent shops, and walkable streets that come alive on Friday nights.",
         bullets: [
-          "Downtown Apex Salem Street favorites",
-          "Wake Forest historic district coffee and ice cream",
-          "Chapel Hill tree-lined patios for date night"
+          "Old Town Clovis shops, antique rows, and patio dining",
+          "Fig Garden Village and Tower District local favorites",
+          "Blossom Trail stops and family-friendly Central Valley outings"
         ]
       },
       {
         label: "Part 3 · Seasonal Calendar",
         heading: "Events worth putting on the fridge",
-        body: "Outdoor concerts, spring garden tours, autumn harvest markets, and small-town parades that make these neighborhoods feel like home.",
+        body: "Spring Blossom Trail drives, summer outdoor markets, autumn harvest gatherings, and hometown traditions across the Valley.",
         bullets: [
-          "Monthly neighborhood concerts on the lawn",
-          "Kid-friendly festivals and library story hours",
-          "Local farms for berry picking and pumpkins"
+          "Friday night farmers markets and outdoor lawn concerts",
+          "Seasonal orchard stands, pumpkin patches, and community festivals",
+          "Easy day trips toward Millerton Lake and the Sierra foothills"
         ]
       }
     ]
   },
   communities: [
     {
-      id: "cary",
-      name: "Cary",
-      county: "Wake County",
-      summary: "Tree-lined greenways, walkable Downtown Cary Park, strong public schools, and established neighborhoods close to Research Triangle Park.",
-      commute: "15 min to RTP · 20 min to Downtown Raleigh",
-      feel: "Established, greenway-connected, family-friendly",
-      mapX: 252,
-      mapY: 182
+      id: "fresno",
+      name: "Fresno",
+      county: "Fresno County",
+      summary: "Tree-lined streets in Fig Garden, Woodward Park trails, vibrant dining in the Tower District, and established neighborhoods with everyday convenience.",
+      commute: "Central Valley hub · Easy Hwy 41 & Hwy 99 access",
+      feel: "Established, diverse neighborhoods, park-connected",
+      mapX: 228,
+      mapY: 176
     },
     {
-      id: "apex",
-      name: "Apex",
-      county: "Wake County",
-      summary: "Known as the Peak of Good Living, with a brick-lined historic downtown on Salem Street, welcoming neighborhoods, and quick access to US-1 and I-540.",
-      commute: "20 min to RTP · 22 min to Downtown Raleigh",
-      feel: "Small-town charm with everyday convenience",
-      mapX: 204,
-      mapY: 222
+      id: "clovis",
+      name: "Clovis",
+      county: "Fresno County",
+      summary: "Known for Old Town Clovis charm, highly regarded Clovis Unified schools, the Dry Creek Trail, and welcoming residential neighborhoods.",
+      commute: "15 min to North Fresno · 20 min to Downtown Fresno",
+      feel: "Hometown charm, trails, family-centered",
+      mapX: 292,
+      mapY: 148
     },
     {
-      id: "holly-springs",
-      name: "Holly Springs",
-      county: "Wake County",
-      summary: "Newer craftsman communities, spacious backyards, Bass Lake Park trails, and a growing local dining and farmers market scene.",
-      commute: "28 min to RTP · 25 min to Downtown Raleigh",
-      feel: "Spacious, active, community-centered",
-      mapX: 218,
-      mapY: 274
+      id: "madera",
+      name: "Madera",
+      county: "Madera County",
+      summary: "Growing master-planned communities along the Highway 41 corridor, Madera Ranchos acreage, and quick access north of the San Joaquin River.",
+      commute: "20 min to North Fresno · Direct Hwy 41 & 99 access",
+      feel: "Spacious, newer communities, open skies",
+      mapX: 132,
+      mapY: 108
     },
     {
-      id: "wake-forest",
-      name: "Wake Forest",
-      county: "Wake County",
-      summary: "Historic front-porch streets, Falls Lake recreation nearby, and a lively Saturday farmers market north of the beltline.",
-      commute: "30 min to RTP · 24 min to Downtown Raleigh",
-      feel: "Historic character, lakes, neighborhood warmth",
-      mapX: 368,
-      mapY: 96
+      id: "sanger",
+      name: "Sanger",
+      county: "Fresno County",
+      summary: "Small-town warmth east of Fresno along the Fresno County Blossom Trail, with quiet streets and an easy drive toward the Sierra foothills.",
+      commute: "22 min to Downtown Fresno · Hwy 180 corridor",
+      feel: "Small-town pace, orchard views, foothills gateway",
+      mapX: 346,
+      mapY: 218
     },
     {
-      id: "chapel-hill",
-      name: "Chapel Hill",
-      county: "Orange County",
-      summary: "Stone walls, mature hardwoods, vibrant arts and dining near Franklin Street, and quiet wooded neighborhoods with timeless architecture.",
-      commute: "18 min to RTP · 32 min to Downtown Raleigh",
-      feel: "Wooded, cultured, classic Carolina charm",
-      mapX: 118,
-      mapY: 146
+      id: "selma",
+      name: "Selma",
+      county: "Fresno County",
+      summary: "Historic South Valley community along Highway 99 with tree-shaded residential streets, neighborhood parks, and strong hometown pride.",
+      commute: "20 min to Downtown Fresno · Direct Hwy 99 access",
+      feel: "Friendly, classic Valley character, great value",
+      mapX: 286,
+      mapY: 276
     }
   ]
 };
