@@ -1,0 +1,20 @@
+{
+  "framework": null,
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/:file([^/]+\\.pdf)",
+      "destination": "/public/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*\\.pdf)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

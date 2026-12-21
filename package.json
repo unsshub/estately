@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/lead-magnet.test.js",
+    "build": "node -e \"const fs=require('fs'); const cfg=JSON.parse(fs.readFileSync('config/client-config.json','utf8')); const pdf=cfg.leadMagnets['buyer-guide'].pdfFile; const buf=fs.readFileSync(pdf); if(buf.subarray(0,5).toString('ascii')!=='%PDF-') throw new Error('Invalid PDF'); console.log('Config & PDF OK');\" && node --check app.js && node --check config/site-config.js && node --check scripts/dev-server.js && echo 'Build verification passed'"
   },
   "keywords": [],
   "author": "",

@@ -108,7 +108,7 @@
           <span class="guide-eyebrow">Free 12-page guide</span>
           <h2 class="h-display h-section">Buying a home in the Triangle, step by step</h2>
           <p class="lead" style="margin-top: 1rem;">
-            My free guide walks you through the whole process in plain English, from pre-approval and due diligence to the day you get your keys. Tell me where to send it.
+            My free guide walks you through the whole process in plain English, from pre-approval and due diligence to the day you get your keys. Enter your name and email below for instant access.
           </p>
 
           <div class="guide-preview-card">
@@ -124,8 +124,8 @@
         </div>
 
         <div class="form-card" data-sc-in>
-          <h3 class="form-card__title">Where should I send it?</h3>
-          <form class="field-stack" data-demo-form="buyer-guide" novalidate>
+          <h3 class="form-card__title">Get your free guide</h3>
+          <form class="field-stack" data-lead-magnet-form="buyer-guide" novalidate>
             <div class="field">
               <label for="bg-name">First name</label>
               <input id="bg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
@@ -134,13 +134,9 @@
               <label for="bg-email">Email</label>
               <input id="bg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
             </div>
-            <label class="checkbox-row">
-              <input type="checkbox" name="updates">
-              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
-            </label>
-            <button type="submit" class="btn btn--primary btn--full">Send me the guide</button>
+            <button type="submit" class="btn btn--primary btn--full">Get the free guide</button>
             <p class="form-footnote">
-              I&rsquo;ll email you the guide and may follow up about your home search.
+              Instant PDF access on the next page.
               <button type="button" data-open-privacy>Privacy notice</button>
             </p>
             <div class="form-feedback" role="status" aria-live="polite"></div>
@@ -390,51 +386,29 @@
 
         <div class="communities-layout">
           <div class="map-card" data-sc-in>
-            <svg class="region-map" viewBox="0 0 460 340" role="img" aria-label="Interactive map of Raleigh and Wake County communities">
-              <!-- Soft regional ground & Falls/Jordan lake shapes -->
-              <rect width="460" height="340" fill="#F7F4F0"/>
-              <path d="M295 45 C325 58, 355 52, 385 68 C395 82, 372 95, 345 92 C315 88, 290 72, 295 45 Z" fill="#BDD1E0" opacity="0.85"/>
-              <path d="M90 225 C115 215, 138 232, 132 268 C122 292, 92 288, 84 260 Z" fill="#BDD1E0" opacity="0.85"/>
-
-              <!-- Subtle highway corridors -->
-              <path d="M40 165 Q175 155 290 190 T430 160" fill="none" stroke="#91AEC7" stroke-width="2.5" stroke-dasharray="5 5"/>
-              <path d="M165 320 Q235 235 315 170 T405 55" fill="none" stroke="#91AEC7" stroke-width="2.5"/>
-              <path d="M190 120 Q260 115 325 180 Q345 245 255 295" fill="none" stroke="#91AEC7" stroke-width="1.8" opacity="0.7"/>
-
-              <!-- Reference markers -->
-              <text x="305" y="198" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#554046">Downtown Raleigh</text>
-              <circle cx="315" cy="182" r="4" fill="#554046" opacity="0.55"/>
-              <text x="310" y="75" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">Falls Lake</text>
-              <text x="86" y="258" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">Jordan Lake</text>
-
-              <!-- Interactive Town Pins -->
-              <g class="map-pin is-selected" data-town-pin="cary" tabindex="0" role="button" aria-label="Select Cary">
-                <circle class="map-pin__ring" cx="252" cy="182" r="20"/>
-                <circle class="map-pin__dot" cx="252" cy="182" r="8"/>
-                <text class="map-pin__label" x="252" y="164" text-anchor="middle">Cary</text>
-              </g>
-              <g class="map-pin" data-town-pin="apex" tabindex="0" role="button" aria-label="Select Apex">
-                <circle class="map-pin__ring" cx="204" cy="222" r="20"/>
-                <circle class="map-pin__dot" cx="204" cy="222" r="8"/>
-                <text class="map-pin__label" x="184" y="226" text-anchor="end">Apex</text>
-              </g>
-              <g class="map-pin" data-town-pin="holly-springs" tabindex="0" role="button" aria-label="Select Holly Springs">
-                <circle class="map-pin__ring" cx="218" cy="274" r="20"/>
-                <circle class="map-pin__dot" cx="218" cy="274" r="8"/>
-                <text class="map-pin__label" x="234" y="278" text-anchor="start">Holly Springs</text>
-              </g>
-              <g class="map-pin" data-town-pin="wake-forest" tabindex="0" role="button" aria-label="Select Wake Forest">
-                <circle class="map-pin__ring" cx="368" cy="96" r="20"/>
-                <circle class="map-pin__dot" cx="368" cy="96" r="8"/>
-                <text class="map-pin__label" x="368" y="122" text-anchor="middle">Wake Forest</text>
-              </g>
-              <g class="map-pin" data-town-pin="chapel-hill" tabindex="0" role="button" aria-label="Select Chapel Hill">
-                <circle class="map-pin__ring" cx="118" cy="146" r="20"/>
-                <circle class="map-pin__dot" cx="118" cy="146" r="8"/>
-                <text class="map-pin__label" x="118" y="128" text-anchor="middle">Chapel Hill</text>
-              </g>
-            </svg>
-            <p class="map-caption">Select any town on the map or list to see local commute times and neighborhood character.</p>
+            <div class="map-embed-wrap">
+              <iframe
+                id="clientMapFrame"
+                class="map-embed-frame"
+                title="Google Map of Fresno &amp; Central Valley, California"
+                src="https://maps.google.com/maps?q=Fresno%2C%20CA&amp;t=&amp;z=11&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="map-card__footer">
+              <p class="map-caption" data-config-text="brand.regionLabel">Fresno &amp; Central Valley, California</p>
+              <a
+                id="mapFallbackLink"
+                class="map-fallback-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Fresno%2C%20CA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on Google Maps &nearr;
+              </a>
+            </div>
           </div>
 
           <div class="town-list" id="townList">
@@ -535,8 +509,8 @@
         </div>
 
         <div class="form-card" data-sc-in>
-          <h3 class="form-card__title">Where should I send it?</h3>
-          <form class="field-stack" data-demo-form="local-guide" novalidate>
+          <h3 class="form-card__title">Get the free guide</h3>
+          <form class="field-stack" data-lead-magnet-form="local-guide" novalidate>
             <div class="field">
               <label for="lg-name">First name</label>
               <input id="lg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
@@ -545,13 +519,9 @@
               <label for="lg-email">Email</label>
               <input id="lg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
             </div>
-            <label class="checkbox-row">
-              <input type="checkbox" name="updates">
-              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
-            </label>
-            <button type="submit" class="btn btn--primary btn--full">Send me the weekend guide</button>
+            <button type="submit" class="btn btn--primary btn--full">Get the free guide</button>
             <p class="form-footnote">
-              I&rsquo;ll email you the seasonal guide and may follow up about real estate in the area.
+              Instant PDF access on the next page.
               <button type="button" data-open-privacy>Privacy notice</button>
             </p>
             <div class="form-feedback" role="status" aria-live="polite"></div>
@@ -578,23 +548,28 @@
           <p class="bio-text">
             Whether it is your first home or your fifth, I walk with you from our very first coffee chat through closing day so you always know what is happening and why.
           </p>
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="bio-social" data-config-href="realtor.instagramUrl">
-            Follow along on Instagram <span data-config-text="realtor.instagramHandle">@claire.estately</span> &rarr;
-          </a>
+          <div class="bio-social-links">
+            <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="bio-social" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">
+              Follow along on Instagram <span data-config-text="realtor.instagramHandle">@sarahmarg_turner</span> &rarr;
+            </a>
+            <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="bio-social" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">
+              Follow on Threads <span data-config-text="realtor.threadsHandle">@sarahmarg_turner</span> &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. Local Community Group Callout (Icy Blue Highlight Band) -->
-    <section class="band band--icy" aria-label="Local community group" data-sc-act="flow">
+    <!-- 8. Local Community Group Callout (Icy Blue Highlight Band — hidden unless facebookGroupUrl is provided) -->
+    <section class="band band--icy" aria-label="Local community group" data-sc-act="flow" data-social-link="realtor.facebookGroupUrl" hidden>
       <div class="wrap community-callout" data-sc-in>
         <div>
           <h2 class="h-display h-section">Looking for things to do around here?</h2>
           <p class="lead" style="margin-top: 0.75rem;">
-            Join my local community group, <strong>Triangle Families: Weekends, Parks &amp; Local Favorites</strong>, for neighborhood outings, seasonal events, and new spots to try.
+            Join my local community group for neighborhood outings, seasonal events, and new spots to try.
           </p>
         </div>
-        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-config-href="realtor.facebookGroupUrl">
+        <a href="" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-social-link="realtor.facebookGroupUrl" data-config-href="realtor.facebookGroupUrl">
           Join the local group
         </a>
       </div>
@@ -617,16 +592,22 @@
             <span class="contact-card__sub" data-config-text="realtor.fullName">Claire Vance</span>
           </a>
 
-          <a href="mailto:claire@estately.homes" class="contact-card">
+          <a href="mailto:sarahturner.realestate@gmail.com" class="contact-card" data-config-href="realtor.emailHref">
             <span class="contact-card__label">Email</span>
-            <span class="contact-card__value" data-config-text="realtor.email">claire@estately.homes</span>
+            <span class="contact-card__value" data-config-text="realtor.email">sarahturner.realestate@gmail.com</span>
             <span class="contact-card__sub">Direct inbox</span>
           </a>
 
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="contact-card" data-config-href="realtor.instagramUrl">
+          <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="contact-card" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">
             <span class="contact-card__label">Instagram</span>
-            <span class="contact-card__value" data-config-text="realtor.instagramHandle">@claire.estately</span>
+            <span class="contact-card__value" data-config-text="realtor.instagramHandle">@sarahmarg_turner</span>
             <span class="contact-card__sub">Local homes &amp; tips</span>
+          </a>
+
+          <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="contact-card" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">
+            <span class="contact-card__label">Threads</span>
+            <span class="contact-card__value" data-config-text="realtor.threadsHandle">@sarahmarg_turner</span>
+            <span class="contact-card__sub">Updates &amp; conversations</span>
           </a>
 
           <a href="tel:+19195550190" class="contact-card" data-config-href="realtor.officePhoneHref">
@@ -665,6 +646,8 @@
           <li><a href="#about">About</a></li>
           <li><a href="tel:+19195550148" data-config-href="realtor.phoneHref" data-config-text="realtor.phoneDisplay">919.555.0148</a></li>
           <li><a href="tel:+19195550190" data-config-href="realtor.officePhoneHref" data-config-text="realtor.officePhoneDisplay">919.555.0190</a></li>
+          <li><a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">Instagram</a></li>
+          <li><a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">Threads</a></li>
           <li><button type="button" data-open-privacy>Privacy notice</button></li>
         </ul>
       </div>
