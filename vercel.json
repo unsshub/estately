@@ -1,7 +1,9 @@
 {
+  "framework": null,
+  "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/:file(.*\\.pdf)",
+      "source": "/:file([^/]+\\.pdf)",
       "destination": "/public/:file"
     }
   ],

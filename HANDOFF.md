@@ -26,7 +26,7 @@ Estately is a reusable static real estate website designed to be personalized an
 - `public/Buying a Home Guide.pdf` — Real 8-page PDF 1.4 guide (1.23 MB) hosted at `/Buying%20a%20Home%20Guide.pdf`.
 - `scripts/dev-server.js` — Static local HTTP server mirroring `vercel.json` PDF rewrites.
 - `tests/lead-magnet.test.js` — Automated unit + Playwright browser E2E test suite (3 tests).
-- `vercel.json` — Vercel PDF rewrite (`/:file(.*\.pdf)` → `/public/:file`) and PDF response headers.
+- `vercel.json` — Vercel static root config (`"framework": null`, `"outputDirectory": "."`), top-level PDF rewrite (`/:file([^/]+\.pdf)` → `/public/:file`), and PDF response headers.
 - `engine/scrollcraft.js`, `engine/scrollcraft.css` — Reusable scroll animation engine (do not modify).
 - `assets/` — Site photography (`hero-realtor.jpg`, `hero-home-bg.jpg`, `buying-living.jpg`, `about-claire.jpg`).
 - `BRIEF.md` — Original Scroll-Craft design brief and section architecture.
@@ -59,7 +59,7 @@ Estately is a reusable static real estate website designed to be personalized an
 1. Never modify, merge into, or commit directly to `main` without explicit user instruction; keep work on dedicated branches (`feat/pdf-guide-no-api`, `demo/<client-slug>`).
 2. Never redesign the Estately UI, change the approved color palette (`config/theme.css`), or alter `engine/scrollcraft.*`.
 3. No external APIs (Resend, Supabase, etc.), environment variables, or API keys are required for the PDF lead magnet.
-4. Keep `public/Buying a Home Guide.pdf` in `public/` with its exact filename and publicly accessible at `/Buying%20a%20Home%20Guide.pdf`.
+4. Keep `public/Buying a Home Guide.pdf` in `public/` with its exact filename and publicly accessible at `/Buying%20a%20Home%20Guide.pdf`, while keeping `"outputDirectory": "."` in `vercel.json` so Vercel does not default to serving only `public/` (which causes `/` to 404).
 5. Never claim that a lead was saved or that an email was sent.
 6. Keep client-specific configuration centralized in `config/client-config.json` rather than hardcoded across components.
 
@@ -74,11 +74,12 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 10. REGRESSION CHECKLIST
 1. `npm run build` — Expected: `Config & PDF OK` and `Build verification passed`, exit code `0`.
-2. `npm test` — Expected: `3/3` tests pass (PDF check, zero external API/key check, Playwright browser E2E validation + redirect + download).
+2. `npm test` — Expected: `4/4` tests pass (PDF check, `vercel.json` root outputDirectory check, zero external API/key check, Playwright browser E2E homepage + validation + redirect + download).
 3. Local manual check (`npm run dev`): open `http://127.0.0.1:3000/Buying%20a%20Home%20Guide.pdf` — Expected: HTTP `200`, `Content-Type: application/pdf`, 8-page PDF renders.
 4. Live Vercel check: open `https://<domain>/Buying%20a%20Home%20Guide.pdf`, submit the opt-in form, verify redirect to `/thank-you.html`, and click `"Download Your Free Guide"`.
 
 ## 11. CHANGELOG
+- **2026-12-21** — Fixed Vercel preview `/` 404 on `feat/pdf-guide-no-api`: set `"framework": null` and `"outputDirectory": "."` in `vercel.json` (preventing Vercel from auto-selecting `public/` as the output directory), scoped PDF rewrite to `/:file([^/]+\.pdf)` → `/public/:file`, and added homepage + `vercel.json` test coverage (4/4 passing).
 - **2026-12-21** — Simplified PDF lead magnet on `feat/pdf-guide-no-api`: removed Resend, Supabase, `api/`, `lib/`, `supabase/`, and `.env.example`; added static `thank-you.html`; switched opt-in form to client-side validation + redirect; updated `vercel.json`, `scripts/dev-server.js`, `package.json`, and Playwright E2E tests (3/3 passing).
 - **2026-12-20** — Implemented public-root PDF lead magnet delivery on `feat/pdf-lead-magnet-delivery` (commit `8ad8108`).
 - **2026-12-20** — Personalized separate branch `demo/sarah-turner` for a Fresno & Central Valley client.

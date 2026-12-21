@@ -41,6 +41,15 @@ test("public/Buying a Home Guide.pdf exists and is a valid PDF", () => {
   assert.ok(bytes.length > 100000, "PDF should be non-trivial in size");
 });
 
+test("vercel.json serves root outputDirectory and rewrites top-level PDFs to public/", () => {
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "vercel.json"), "utf8"));
+  assert.equal(vercelCfg.framework, null);
+  assert.equal(vercelCfg.outputDirectory, ".");
+  assert.ok(Array.isArray(vercelCfg.rewrites) && vercelCfg.rewrites.length > 0);
+  assert.equal(vercelCfg.rewrites[0].source, "/:file([^/]+\\.pdf)");
+  assert.equal(vercelCfg.rewrites[0].destination, "/public/:file");
+});
+
 test("no Resend, Supabase, API key, or serverless persistence files remain", () => {
   const removedPaths = [
     "api",
@@ -77,6 +86,13 @@ test("End-to-end browser workflow verifies validation, redirect to thank-you pag
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
   const baseUrl = `http://127.0.0.1:${port}/`;
+
+  // Homepage (/) serves index.html with HTTP 200
+  const homeRes = await fetch(baseUrl);
+  assert.equal(homeRes.status, 200);
+  assert.match(homeRes.headers.get("content-type") || "", /text\/html/);
+  const homeHtml = await homeRes.text();
+  assert.match(homeHtml, /Room to grow, right here at home\./);
 
   // Direct public PDF URL serves real PDF bytes
   const pdfRes = await fetch(`${baseUrl}Buying%20a%20Home%20Guide.pdf`);
