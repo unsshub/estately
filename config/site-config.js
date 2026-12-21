@@ -7,30 +7,30 @@
 
 window.ESTATELY_CONFIG = {
   brand: {
-    name: "Sarah Turner | Real Estate",
-    tagline: "Personal residential real estate guidance",
-    brokerage: "Exchange Real Estate",
-    license: "DRE#2094201",
-    regionLabel: "Fresno & Central Valley, California",
-    mapLocation: "Fresno, CA",
+    name: "Sarjinder Kaur | Real Estate",
+    tagline: "Turning your dream home into a reality",
+    brokerage: "",
+    license: "",
+    regionLabel: "Edmonton, Alberta",
+    mapLocation: "Edmonton, AB",
     copyrightYear: "2026"
   },
   realtor: {
-    fullName: "Sarah Turner",
-    firstName: "Sarah",
-    title: "Real Estate Professional",
-    statsLine: "150+ Transactions · $59M+ Sold",
-    license: "DRE#2094201",
-    phoneDisplay: "(559) 660-9876",
-    phoneHref: "tel:+15596609876",
-    officePhoneDisplay: "(559) 660-9876",
-    officePhoneHref: "tel:+15596609876",
-    email: "sarahturner.realestate@gmail.com",
-    emailHref: "mailto:sarahturner.realestate@gmail.com",
-    instagramHandle: "@sarahmarg_turner",
-    instagramUrl: "https://www.instagram.com/sarahmarg_turner/",
-    threadsHandle: "@sarahmarg_turner",
-    threadsUrl: "https://www.threads.com/@sarahmarg_turner",
+    fullName: "Sarjinder Kaur",
+    firstName: "Sarjinder",
+    title: "YEG REALTOR®",
+    statsLine: "YEG REALTOR® · Edmonton",
+    license: "",
+    phoneDisplay: "",
+    phoneHref: "",
+    officePhoneDisplay: "",
+    officePhoneHref: "",
+    email: "",
+    emailHref: "",
+    instagramHandle: "@bespokebysarjinder",
+    instagramUrl: "https://www.instagram.com/bespokebysarjinder/",
+    threadsHandle: "@bespokebysarjinder",
+    threadsUrl: "https://www.threads.com/@bespokebysarjinder?xmt=AQG01PTBMarPRhe7prfR7B1vpY453HlYEXXhzOtODJ2dKFQ",
     facebookGroupUrl: "",
     linkedinUrl: "",
     youtubeUrl: "",
@@ -38,68 +38,68 @@ window.ESTATELY_CONFIG = {
   },
   photography: {
     heroPortrait: {
-      src: "assets/sarah-turner-hero.jpg",
-      alt: "Sarah Turner smiling on the sunlit front porch of a craftsman home"
+      src: "assets/sarjinder-kaur.jpg",
+      alt: "Sarjinder Kaur, Edmonton REALTOR®"
     },
     heroBackdrop: {
       src: "assets/hero-home-bg.jpg",
-      alt: "Sunlit craftsman family home with white siding and blue hydrangeas"
+      alt: "Sunlit family home with bright exterior and landscaped front yard"
     },
     buyingInterior: {
       src: "assets/buying-living.jpg",
-      alt: "Bright open-concept craftsman living room and kitchen island bathed in afternoon sunlight"
+      alt: "Bright open-concept living room and kitchen island bathed in afternoon sunlight"
     },
     aboutPortrait: {
-      src: "assets/sarah-turner-about.jpg",
-      alt: "Sarah Turner smiling warmly in natural afternoon light"
+      src: "assets/sarjinder-kaur.jpg",
+      alt: "Sarjinder Kaur, Edmonton REALTOR®"
     }
   },
   buyerGuide: {
-    title: "The Fresno & Central Valley Home Buyer's Guide",
+    title: "The Edmonton Home Buyer's Guide",
     pages: [
       {
         label: "Page 1 of 12",
         heading: "Before you ever tour a house",
-        body: "How to set a comfortable monthly payment, compare local lenders, and get a true pre-approval letter that gives sellers confidence from day one.",
+        body: "How to set a comfortable monthly payment, compare local mortgage options, and get a true pre-approval letter that gives sellers confidence from day one.",
         bullets: [
           "Monthly budget worksheet beyond principal and interest",
-          "Questions to ask a local lender before locking a rate",
+          "Questions to ask a local mortgage specialist before locking a rate",
           "What to keep untouched in your bank accounts"
         ]
       },
       {
         label: "Page 5 of 12",
         heading: "Walking a home with clear eyes",
-        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, HVAC condition, and neighborhood resale matter far more.",
+        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, furnace and HVAC condition, and neighborhood resale matter far more.",
         bullets: [
           "Room-by-room walkthrough checklist for busy showings",
           "Red flags vs. simple weekend fixes",
-          "How California inspection, loan, and appraisal contingencies work"
+          "How inspection, financing, and condition timelines work in Alberta"
         ]
       },
       {
         label: "Page 10 of 12",
         heading: "From accepted offer to keys in hand",
-        body: "A plain-English calendar of every milestone during your 30-day escrow period so you never wonder what comes next or who to call.",
+        body: "A plain-English calendar of every milestone from condition removal to possession day so you never wonder what comes next or who to call.",
         bullets: [
-          "Inspection, repair requests, and appraisal checkpoints",
-          "Final walk-through list for the morning of closing",
+          "Inspection, repair requests, and financing condition checkpoints",
+          "Final walk-through list before possession day",
           "Utility transfer and moving-week reminders"
         ]
       }
     ]
   },
   localGuide: {
-    title: "The Fresno & Central Valley Weekend Guide",
+    title: "The Edmonton Weekend Guide",
     pages: [
       {
         label: "Part 1 · Coffee & Morning Walks",
-        heading: "Saturday mornings around town",
-        body: "Favorite neighborhood coffee spots, river trailheads, and shady parks across Fresno, Clovis, and nearby Central Valley communities.",
+        heading: "Saturday mornings around YEG",
+        body: "Favorite neighborhood coffee spots, North Saskatchewan River Valley trails, and parks across Edmonton's most livable neighborhoods.",
         bullets: [
-          "Morning walks along the San Joaquin River Parkway and Woodward Park",
+          "Morning walks along the River Valley and Hawrelak Park trails",
           "Local bakeries and coffee roasters worth the weekend stop",
-          "Certified farmers markets across Fresno and Old Town Clovis"
+          "Old Strathcona Farmers' Market and local weekend stalls"
         ]
       },
       {
@@ -107,72 +107,72 @@ window.ESTATELY_CONFIG = {
         heading: "Easy weeknight spots and patios",
         body: "Neighborhood restaurants where families feel welcome, independent shops, and walkable streets that come alive on Friday nights.",
         bullets: [
-          "Old Town Clovis shops, antique rows, and patio dining",
-          "Fig Garden Village and Tower District local favorites",
-          "Blossom Trail stops and family-friendly Central Valley outings"
+          "124 Street galleries, boutiques, and patio dining",
+          "Whyte Avenue and Ritchie neighborhood favorites",
+          "Family-friendly outings across Edmonton's four seasons"
         ]
       },
       {
         label: "Part 3 · Seasonal Calendar",
         heading: "Events worth putting on the fridge",
-        body: "Spring Blossom Trail drives, summer outdoor markets, autumn harvest gatherings, and hometown traditions across the Valley.",
+        body: "Summer festival weekends, autumn river valley walks, winter skating trails, and neighborhood traditions across Edmonton.",
         bullets: [
-          "Friday night farmers markets and outdoor lawn concerts",
-          "Seasonal orchard stands, pumpkin patches, and community festivals",
-          "Easy day trips toward Millerton Lake and the Sierra foothills"
+          "Summer outdoor markets, festivals, and river valley concerts",
+          "Fall foliage walks and community gatherings",
+          "Winter skating loops, lights, and cozy indoor spots"
         ]
       }
     ]
   },
   communities: [
     {
-      id: "fresno",
-      name: "Fresno",
-      county: "Fresno County",
-      summary: "Tree-lined streets in Fig Garden, Woodward Park trails, vibrant dining in the Tower District, and established neighborhoods with everyday convenience.",
-      commute: "Central Valley hub · Easy Hwy 41 & Hwy 99 access",
-      feel: "Established, diverse neighborhoods, park-connected",
+      id: "central-edmonton",
+      name: "Central Edmonton",
+      county: "Downtown, Wîhkwêntôwin & Garneau",
+      summary: "Walkable streets close to the North Saskatchewan River Valley, cafes, local dining, LRT access, and established urban neighborhoods.",
+      commute: "Central YEG hub · LRT & River Valley access",
+      feel: "Walkable, vibrant, river-valley connected",
       mapX: 228,
       mapY: 176
     },
     {
-      id: "clovis",
-      name: "Clovis",
-      county: "Fresno County",
-      summary: "Known for Old Town Clovis charm, highly regarded Clovis Unified schools, the Dry Creek Trail, and welcoming residential neighborhoods.",
-      commute: "15 min to North Fresno · 20 min to Downtown Fresno",
-      feel: "Hometown charm, trails, family-centered",
+      id: "glenora-westmount",
+      name: "Glenora & Westmount",
+      county: "West Central Edmonton",
+      summary: "Tree-lined avenues, character homes and modern infills, 124 Street shops and dining, and quick access to ravine trails.",
+      commute: "10 min to Downtown · 124 Street corridor",
+      feel: "Historic charm, mature trees, boutique dining",
+      mapX: 170,
+      mapY: 155
+    },
+    {
+      id: "old-strathcona",
+      name: "Old Strathcona & Ritchie",
+      county: "South Central Edmonton",
+      summary: "Beloved neighborhood energy near Whyte Avenue, the Old Strathcona Farmers' Market, Mill Creek Ravine trails, and independent cafes.",
+      commute: "10 min to Downtown · Close to U of A",
+      feel: "Lively, creative, ravine-side",
+      mapX: 252,
+      mapY: 210
+    },
+    {
+      id: "windermere",
+      name: "Windermere & Riverbend",
+      county: "Southwest Edmonton",
+      summary: "Spacious modern homes, ravine pathways, everyday shopping at Currents of Windermere, and quick Anthony Henday Drive connectivity.",
+      commute: "20 min to Downtown · Direct Anthony Henday access",
+      feel: "Modern, family-centered, trail-connected",
+      mapX: 165,
+      mapY: 260
+    },
+    {
+      id: "summerside",
+      name: "Summerside & South Edmonton",
+      county: "Southeast Edmonton",
+      summary: "Welcoming residential streets, community lake and parks in Summerside, newer family floor plans, and convenient south-side amenities.",
+      commute: "22 min to Downtown · Easy Hwy 2 & Henday access",
+      feel: "Friendly, spacious, community-focused",
       mapX: 292,
-      mapY: 148
-    },
-    {
-      id: "madera",
-      name: "Madera",
-      county: "Madera County",
-      summary: "Growing master-planned communities along the Highway 41 corridor, Madera Ranchos acreage, and quick access north of the San Joaquin River.",
-      commute: "20 min to North Fresno · Direct Hwy 41 & 99 access",
-      feel: "Spacious, newer communities, open skies",
-      mapX: 132,
-      mapY: 108
-    },
-    {
-      id: "sanger",
-      name: "Sanger",
-      county: "Fresno County",
-      summary: "Small-town warmth east of Fresno along the Fresno County Blossom Trail, with quiet streets and an easy drive toward the Sierra foothills.",
-      commute: "22 min to Downtown Fresno · Hwy 180 corridor",
-      feel: "Small-town pace, orchard views, foothills gateway",
-      mapX: 346,
-      mapY: 218
-    },
-    {
-      id: "selma",
-      name: "Selma",
-      county: "Fresno County",
-      summary: "Historic South Valley community along Highway 99 with tree-shaded residential streets, neighborhood parks, and strong hometown pride.",
-      commute: "20 min to Downtown Fresno · Direct Hwy 99 access",
-      feel: "Friendly, classic Valley character, great value",
-      mapX: 286,
       mapY: 276
     }
   ]

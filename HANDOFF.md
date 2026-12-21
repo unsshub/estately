@@ -36,8 +36,8 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 4. FEATURES AND STATUS
 - **Static Estately landing page & scroll choreography** — **Working** (`index.html`, `styles.css`, `app.js`, `engine/scrollcraft.js`).
-- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `Fresno, CA` + "View on Google Maps" fallback link).
-- **Client social media links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` — links to Sarah Turner's real Instagram & Threads profiles in new tabs and automatically hides unprovided/generic social profiles).
+- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `Edmonton, AB` + `"Get Directions"` link).
+- **Client social media & contact links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` & `[data-contact-link]` — links to Sarjinder Kaur's real Instagram & Threads profiles in new tabs and automatically hides unprovided social and phone/email links).
 - **Public PDF hosting (`public/Buying a Home Guide.pdf`)** — **Working locally / Ready for Vercel** (`vercel.json`, `scripts/dev-server.js`).
 - **Simplified PDF opt-in form (`buyer-guide` & `local-guide`)** — **Working** (`index.html`, `app.js` — validates non-empty name and valid email client-side, makes zero API calls, and redirects to `thank-you.html`).
 - **Thank-you page with PDF download (`thank-you.html`)** — **Working** (`thank-you.html`, `styles.css` — displays `"Your free homebuying guide is ready!"` and `"Download Your Free Guide"` button linked to `/Buying%20a%20Home%20Guide.pdf`).
@@ -45,9 +45,9 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 5. SETTINGS AND DEFAULTS
 - **Environment variables / API keys:** None required.
-- `clientId`: `"sarah-turner"` — stored in `config/client-config.json`, read in `app.js`.
-- `brand.mapLocation`: `"Fresno, CA"` (from `realtor info`: Fresno & Central Valley) — drives the API-key-free Google Maps embed and `"View on Google Maps"` fallback link.
-- `realtor.instagramUrl` / `realtor.threadsUrl`: `https://www.instagram.com/sarahmarg_turner/` and `https://www.threads.com/@sarahmarg_turner` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) remain empty and are hidden automatically.
+- `clientId`: `"sarjinder-kaur"` — stored in `config/client-config.json`, read in `app.js`.
+- `brand.mapLocation`: `"Edmonton, AB"` (from `realtor info`: `📍EDMONTON`) — drives the API-key-free Google Maps embed and `"Get Directions"` link.
+- `realtor.instagramUrl` / `realtor.threadsUrl`: `https://www.instagram.com/bespokebysarjinder/` and `https://www.threads.com/@bespokebysarjinder?xmt=AQG01PTBMarPRhe7prfR7B1vpY453HlYEXXhzOtODJ2dKFQ` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) and missing contact fields (`phoneHref`, `emailHref`) remain empty and are hidden automatically.
 - `leadMagnets["buyer-guide"]`: `pdfFile: "public/Buying a Home Guide.pdf"`, `publicPath: "/Buying%20a%20Home%20Guide.pdf"`, `downloadFilename: "Buying a Home Guide.pdf"` — stored in `config/client-config.json`.
 - `PORT`: default `3000` — read in `scripts/dev-server.js` (optional local dev port).
 
@@ -82,6 +82,7 @@ Estately is a reusable static real estate website designed to be personalized an
 4. Live Vercel check: open `https://<domain>/Buying%20a%20Home%20Guide.pdf`, submit the opt-in form, verify redirect to `/thank-you.html`, and click `"Download Your Free Guide"`.
 
 ## 11. CHANGELOG
+- **2026-12-21** — Personalized `demo/SARJINDER-KAUR` for **Sarjinder Kaur | Real Estate** (`YEG REALTOR®`, Edmonton, AB) from `realtor info` and `SARJINDER KAUR.jpeg`: added `assets/sarjinder-kaur.jpg` for hero/about portraits, updated branding, Edmonton neighborhoods, Instagram/Threads links, API-key-free Edmonton Google Map + `"Get Directions"` link, added automatic hiding for missing phone/email `[data-contact-link]` elements, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-21** — Updated website brand name on `demo/sarah-turner` from `"Estately"` (via `"Sarah Miller | Real Estate"`) to `"Sarah Turner | Real Estate"` across `config/client-config.json`, `config/site-config.js`, `index.html`, and `thank-you.html` while preserving all technical identifiers and client details.
 - **2026-12-21** — Fixed social media links and map on `feat/pdf-guide-no-api`: wired Sarah Turner's real Instagram (`https://www.instagram.com/sarahmarg_turner/`) and Threads (`https://www.threads.com/@sarahmarg_turner`) URLs opening in new tabs, hid unprovided Facebook/other social links, replaced decorative SVG with a responsive API-key-free Google Maps embed for `Fresno, CA` + `"View on Google Maps"` fallback link, and verified desktop/mobile E2E tests (5/5 passing).
 - **2026-12-21** — Fixed Vercel preview `/` 404 on `feat/pdf-guide-no-api`: set `"framework": null` and `"outputDirectory": "."` in `vercel.json` (preventing Vercel from auto-selecting `public/` as the output directory), scoped PDF rewrite to `/:file([^/]+\.pdf)` → `/public/:file`, and added homepage + `vercel.json` test coverage (4/4 passing).

@@ -66,7 +66,7 @@
       iframe.setAttribute("title", `Google Map of ${location}`);
     }
     if (fallback) {
-      fallback.setAttribute("href", `https://www.google.com/maps/search/?api=1&query=${encoded}`);
+      fallback.setAttribute("href", `https://www.google.com/maps/dir/?api=1&destination=${encoded}`);
     }
   }
 
@@ -78,7 +78,27 @@
 
     document.querySelectorAll("[data-config-href]").forEach((el) => {
       const val = getByPath(sourceCfg, el.getAttribute("data-config-href"));
-      if (typeof val === "string" && val.trim()) el.setAttribute("href", val.trim());
+      if (typeof val === "string" && val.trim()) {
+        el.setAttribute("href", val.trim());
+      } else if (el.hasAttribute("data-contact-link")) {
+        el.removeAttribute("href");
+      }
+    });
+
+    document.querySelectorAll("[data-contact-link]").forEach((el) => {
+      const key = el.getAttribute("data-contact-link");
+      const val = getByPath(sourceCfg, key);
+      if (typeof val === "string" && val.trim()) {
+        el.removeAttribute("hidden");
+        if (el.tagName === "A") {
+          el.setAttribute("href", val.trim());
+        }
+      } else {
+        el.setAttribute("hidden", "");
+        if (el.tagName === "A") {
+          el.removeAttribute("href");
+        }
+      }
     });
 
     document.querySelectorAll("[data-social-link]").forEach((el) => {
