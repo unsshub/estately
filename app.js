@@ -23,6 +23,53 @@
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
   }
 
+  function isValidSocialProfileUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      const pathname = parsed.pathname.replace(/\/+$/, "");
+      const genericHosts = new Set([
+        "facebook.com",
+        "fb.com",
+        "instagram.com",
+        "ig.com",
+        "linkedin.com",
+        "youtube.com",
+        "tiktok.com",
+        "threads.com",
+        "threads.net",
+        "x.com",
+        "twitter.com"
+      ]);
+      if (genericHosts.has(host) && !pathname) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyMapLocation(sourceCfg) {
+    const location =
+      (sourceCfg.brand && (sourceCfg.brand.mapLocation || sourceCfg.brand.regionLabel)) ||
+      "";
+    const iframe = document.getElementById("clientMapFrame");
+    const fallback = document.getElementById("mapFallbackLink");
+    if (!location) return;
+    const encoded = encodeURIComponent(location);
+    if (iframe) {
+      const nextSrc = `https://maps.google.com/maps?q=${encoded}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
+      if (iframe.getAttribute("src") !== nextSrc) iframe.setAttribute("src", nextSrc);
+      iframe.setAttribute("title", `Google Map of ${location}`);
+    }
+    if (fallback) {
+      fallback.setAttribute("href", `https://www.google.com/maps/search/?api=1&query=${encoded}`);
+    }
+  }
+
   function applyConfigBindings(sourceCfg) {
     document.querySelectorAll("[data-config-text]").forEach((el) => {
       const val = getByPath(sourceCfg, el.getAttribute("data-config-text"));
@@ -31,8 +78,29 @@
 
     document.querySelectorAll("[data-config-href]").forEach((el) => {
       const val = getByPath(sourceCfg, el.getAttribute("data-config-href"));
-      if (typeof val === "string") el.setAttribute("href", val);
+      if (typeof val === "string" && val.trim()) el.setAttribute("href", val.trim());
     });
+
+    document.querySelectorAll("[data-social-link]").forEach((el) => {
+      const key = el.getAttribute("data-social-link");
+      const url = getByPath(sourceCfg, key);
+      const valid = isValidSocialProfileUrl(url);
+      if (valid) {
+        el.removeAttribute("hidden");
+        if (el.tagName === "A") {
+          el.setAttribute("href", url.trim());
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+        }
+      } else {
+        el.setAttribute("hidden", "");
+        if (el.tagName === "A") {
+          el.removeAttribute("href");
+        }
+      }
+    });
+
+    applyMapLocation(sourceCfg);
   }
 
   applyConfigBindings(cfg);

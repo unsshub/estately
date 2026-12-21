@@ -36,7 +36,8 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 4. FEATURES AND STATUS
 - **Static Estately landing page & scroll choreography** — **Working** (`index.html`, `styles.css`, `app.js`, `engine/scrollcraft.js`).
-- **Interactive SVG community map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `selectTown`, `openGuideModal`, `openPrivacy`).
+- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `Fresno, CA` + "View on Google Maps" fallback link).
+- **Client social media links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` — links to Sarah Turner's real Instagram & Threads profiles in new tabs and automatically hides unprovided/generic social profiles).
 - **Public PDF hosting (`public/Buying a Home Guide.pdf`)** — **Working locally / Ready for Vercel** (`vercel.json`, `scripts/dev-server.js`).
 - **Simplified PDF opt-in form (`buyer-guide` & `local-guide`)** — **Working** (`index.html`, `app.js` — validates non-empty name and valid email client-side, makes zero API calls, and redirects to `thank-you.html`).
 - **Thank-you page with PDF download (`thank-you.html`)** — **Working** (`thank-you.html`, `styles.css` — displays `"Your free homebuying guide is ready!"` and `"Download Your Free Guide"` button linked to `/Buying%20a%20Home%20Guide.pdf`).
@@ -44,7 +45,9 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 5. SETTINGS AND DEFAULTS
 - **Environment variables / API keys:** None required.
-- `clientId`: default `"claire-vance"` — stored in `config/client-config.json`, read in `app.js`.
+- `clientId`: `"sarah-turner"` — stored in `config/client-config.json`, read in `app.js`.
+- `brand.mapLocation`: `"Fresno, CA"` (from `realtor info`: Fresno & Central Valley) — drives the API-key-free Google Maps embed and `"View on Google Maps"` fallback link.
+- `realtor.instagramUrl` / `realtor.threadsUrl`: `https://www.instagram.com/sarahmarg_turner/` and `https://www.threads.com/@sarahmarg_turner` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) remain empty and are hidden automatically.
 - `leadMagnets["buyer-guide"]`: `pdfFile: "public/Buying a Home Guide.pdf"`, `publicPath: "/Buying%20a%20Home%20Guide.pdf"`, `downloadFilename: "Buying a Home Guide.pdf"` — stored in `config/client-config.json`.
 - `PORT`: default `3000` — read in `scripts/dev-server.js` (optional local dev port).
 
@@ -74,11 +77,12 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 10. REGRESSION CHECKLIST
 1. `npm run build` — Expected: `Config & PDF OK` and `Build verification passed`, exit code `0`.
-2. `npm test` — Expected: `4/4` tests pass (PDF check, `vercel.json` root outputDirectory check, zero external API/key check, Playwright browser E2E homepage + validation + redirect + download).
+2. `npm test` — Expected: `5/5` tests pass (PDF check, `vercel.json` root outputDirectory check, zero external API/key check, Playwright browser E2E homepage + validation + redirect + download, and social links + desktop/mobile Google Map check).
 3. Local manual check (`npm run dev`): open `http://127.0.0.1:3000/Buying%20a%20Home%20Guide.pdf` — Expected: HTTP `200`, `Content-Type: application/pdf`, 8-page PDF renders.
 4. Live Vercel check: open `https://<domain>/Buying%20a%20Home%20Guide.pdf`, submit the opt-in form, verify redirect to `/thank-you.html`, and click `"Download Your Free Guide"`.
 
 ## 11. CHANGELOG
+- **2026-12-21** — Fixed social media links and map on `feat/pdf-guide-no-api`: wired Sarah Turner's real Instagram (`https://www.instagram.com/sarahmarg_turner/`) and Threads (`https://www.threads.com/@sarahmarg_turner`) URLs opening in new tabs, hid unprovided Facebook/other social links, replaced decorative SVG with a responsive API-key-free Google Maps embed for `Fresno, CA` + `"View on Google Maps"` fallback link, and verified desktop/mobile E2E tests (5/5 passing).
 - **2026-12-21** — Fixed Vercel preview `/` 404 on `feat/pdf-guide-no-api`: set `"framework": null` and `"outputDirectory": "."` in `vercel.json` (preventing Vercel from auto-selecting `public/` as the output directory), scoped PDF rewrite to `/:file([^/]+\.pdf)` → `/public/:file`, and added homepage + `vercel.json` test coverage (4/4 passing).
 - **2026-12-21** — Simplified PDF lead magnet on `feat/pdf-guide-no-api`: removed Resend, Supabase, `api/`, `lib/`, `supabase/`, and `.env.example`; added static `thank-you.html`; switched opt-in form to client-side validation + redirect; updated `vercel.json`, `scripts/dev-server.js`, `package.json`, and Playwright E2E tests (3/3 passing).
 - **2026-12-20** — Implemented public-root PDF lead magnet delivery on `feat/pdf-lead-magnet-delivery` (commit `8ad8108`).

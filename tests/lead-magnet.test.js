@@ -168,3 +168,91 @@ test("End-to-end browser workflow verifies validation, redirect to thank-you pag
     server.close();
   }
 });
+
+test("Social media links point to real client profiles (new tab), hide unprovided profiles, and map renders on desktop & mobile", async () => {
+  const executablePath = findChromiumExecutable();
+  assert.ok(executablePath, "Chromium executable must be available for browser E2E test");
+
+  const server = createServer({ rootDir: PROJECT_ROOT });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}/`;
+
+  const browser = await chromium.launch({ executablePath, headless: true });
+  try {
+    // Desktop check
+    const desktopCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await desktopCtx.newPage();
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
+
+    // Check all visible social links
+    const socialLinks = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll("a[data-social-link]")).map((a) => ({
+        key: a.getAttribute("data-social-link"),
+        href: a.getAttribute("href"),
+        target: a.getAttribute("target"),
+        rel: a.getAttribute("rel"),
+        hidden: a.hasAttribute("hidden") || getComputedStyle(a).display === "none"
+      }));
+    });
+
+    const visibleSocial = socialLinks.filter((l) => !l.hidden);
+    assert.ok(visibleSocial.length >= 6, "Expected visible Instagram and Threads links across bio, contact, and footer");
+
+    for (const link of visibleSocial) {
+      assert.equal(link.target, "_blank", `Social link ${link.key} must open in a new tab`);
+      assert.match(link.rel || "", /noopener/, `Social link ${link.key} must include rel=noopener`);
+      if (link.key === "realtor.instagramUrl") {
+        assert.equal(link.href, "https://www.instagram.com/sarahmarg_turner/");
+      } else if (link.key === "realtor.threadsUrl") {
+        assert.equal(link.href, "https://www.threads.com/@sarahmarg_turner");
+      } else {
+        assert.fail(`Unexpected visible social link: ${link.key}`);
+      }
+    }
+
+    // Unprovided Facebook link/section must be hidden and no generic social URLs remain
+    const fbLinks = socialLinks.filter((l) => l.key === "realtor.facebookGroupUrl");
+    assert.ok(fbLinks.length > 0 && fbLinks.every((l) => l.hidden), "Unprovided Facebook link must be hidden");
+
+    const allHrefs = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"))
+    );
+    for (const href of allHrefs) {
+      assert.doesNotMatch(href, /^https?:\/\/(www\.)?(fb\.com|facebook\.com|ig\.com|instagram\.com)\/?$/i);
+    }
+
+    // Desktop map check
+    const mapFrame = page.locator("#clientMapFrame");
+    await mapFrame.scrollIntoViewIfNeeded();
+    await mapFrame.waitFor({ state: "visible" });
+    const desktopBox = await mapFrame.boundingBox();
+    assert.ok(desktopBox && desktopBox.width > 300 && desktopBox.height >= 260, "Desktop map must render with visible dimensions");
+    assert.equal(
+      await mapFrame.getAttribute("src"),
+      "https://maps.google.com/maps?q=Fresno%2C%20CA&t=&z=11&ie=UTF8&iwloc=&output=embed"
+    );
+
+    const fallbackLink = page.locator("#mapFallbackLink");
+    await fallbackLink.waitFor({ state: "visible" });
+    assert.equal(
+      await fallbackLink.getAttribute("href"),
+      "https://www.google.com/maps/search/?api=1&query=Fresno%2C%20CA"
+    );
+    assert.equal(await fallbackLink.getAttribute("target"), "_blank");
+    await desktopCtx.close();
+
+    // Mobile check
+    const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mobilePage = await mobileCtx.newPage();
+    await mobilePage.goto(baseUrl, { waitUntil: "networkidle" });
+    const mobileMap = mobilePage.locator("#clientMapFrame");
+    await mobileMap.scrollIntoViewIfNeeded();
+    await mobileMap.waitFor({ state: "visible" });
+    const mobileBox = await mobileMap.boundingBox();
+    assert.ok(mobileBox && mobileBox.width > 250 && mobileBox.width <= 390 && mobileBox.height >= 250, "Mobile map must be visible and fit viewport");
+    await mobileCtx.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
