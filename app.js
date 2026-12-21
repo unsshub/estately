@@ -18,20 +18,112 @@
     window.ScrollCraft.mount(document.body);
   }
 
-  // 2. Reusable config hydration helper
+  // 2. Reusable config hydration helper (with single-source JSON sync)
   function getByPath(obj, path) {
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
   }
 
-  document.querySelectorAll("[data-config-text]").forEach((el) => {
-    const val = getByPath(cfg, el.getAttribute("data-config-text"));
-    if (typeof val === "string") el.textContent = val;
-  });
+  function isValidSocialProfileUrl(rawUrl) {
+    if (typeof rawUrl !== "string") return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      const pathname = parsed.pathname.replace(/\/+$/, "");
+      const genericHosts = new Set([
+        "facebook.com",
+        "fb.com",
+        "instagram.com",
+        "ig.com",
+        "linkedin.com",
+        "youtube.com",
+        "tiktok.com",
+        "threads.com",
+        "threads.net",
+        "x.com",
+        "twitter.com"
+      ]);
+      if (genericHosts.has(host) && !pathname) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
-  document.querySelectorAll("[data-config-href]").forEach((el) => {
-    const val = getByPath(cfg, el.getAttribute("data-config-href"));
-    if (typeof val === "string") el.setAttribute("href", val);
-  });
+  function applyMapLocation(sourceCfg) {
+    const location =
+      (sourceCfg.brand && (sourceCfg.brand.mapLocation || sourceCfg.brand.regionLabel)) ||
+      "";
+    const iframe = document.getElementById("clientMapFrame");
+    const fallback = document.getElementById("mapFallbackLink");
+    if (!location) return;
+    const encoded = encodeURIComponent(location);
+    if (iframe) {
+      const nextSrc = `https://maps.google.com/maps?q=${encoded}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
+      if (iframe.getAttribute("src") !== nextSrc) iframe.setAttribute("src", nextSrc);
+      iframe.setAttribute("title", `Google Map of ${location}`);
+    }
+    if (fallback) {
+      fallback.setAttribute("href", `https://www.google.com/maps/search/?api=1&query=${encoded}`);
+    }
+  }
+
+  function applyConfigBindings(sourceCfg) {
+    document.querySelectorAll("[data-config-text]").forEach((el) => {
+      const val = getByPath(sourceCfg, el.getAttribute("data-config-text"));
+      if (typeof val === "string") el.textContent = val;
+    });
+
+    document.querySelectorAll("[data-config-href]").forEach((el) => {
+      const val = getByPath(sourceCfg, el.getAttribute("data-config-href"));
+      if (typeof val === "string" && val.trim()) el.setAttribute("href", val.trim());
+    });
+
+    document.querySelectorAll("[data-social-link]").forEach((el) => {
+      const key = el.getAttribute("data-social-link");
+      const url = getByPath(sourceCfg, key);
+      const valid = isValidSocialProfileUrl(url);
+      if (valid) {
+        el.removeAttribute("hidden");
+        if (el.tagName === "A") {
+          el.setAttribute("href", url.trim());
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+        }
+      } else {
+        el.setAttribute("hidden", "");
+        if (el.tagName === "A") {
+          el.removeAttribute("href");
+        }
+      }
+    });
+
+    applyMapLocation(sourceCfg);
+  }
+
+  applyConfigBindings(cfg);
+
+  if (typeof window.fetch === "function") {
+    window
+      .fetch("config/client-config.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((jsonCfg) => {
+        if (!jsonCfg || typeof jsonCfg !== "object") return;
+        Object.assign(cfg, {
+          clientId: jsonCfg.clientId || cfg.clientId,
+          siteUrl: jsonCfg.siteUrl || cfg.siteUrl,
+          brand: Object.assign({}, cfg.brand, jsonCfg.brand),
+          realtor: Object.assign({}, cfg.realtor, jsonCfg.realtor),
+          leadMagnets: jsonCfg.leadMagnets || cfg.leadMagnets
+        });
+        applyConfigBindings(cfg);
+      })
+      .catch(() => {
+        // Static fallback from config/site-config.js remains active
+      });
+  }
 
   document.querySelectorAll("[data-config-src]").forEach((el) => {
     const val = getByPath(cfg, el.getAttribute("data-config-src"));
@@ -325,7 +417,51 @@
     }
   });
 
-  // 9. Accessible Form Handling with Friendly Confirmation
+  // 9. PDF Lead Magnet Forms (Client-side validation -> Thank-you page redirect)
+  const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+  function setFeedback(feedbackEl, { isError = false, message = "" }) {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = message;
+    feedbackEl.classList.toggle("is-error", isError);
+    feedbackEl.classList.toggle("is-visible", Boolean(message));
+  }
+
+  document.querySelectorAll("[data-lead-magnet-form]").forEach((form) => {
+    const feedback = form.querySelector(".form-feedback");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nameInput = form.querySelector("[name='firstName']");
+      const emailInput = form.querySelector("[name='email']");
+
+      const firstName = nameInput ? nameInput.value.trim() : "";
+      if (!firstName) {
+        setFeedback(feedback, {
+          isError: true,
+          message: "Please enter your name."
+        });
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email || !EMAIL_PATTERN.test(email)) {
+        setFeedback(feedback, {
+          isError: true,
+          message: "Please enter a valid email address."
+        });
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      setFeedback(feedback, { isError: false, message: "" });
+      window.location.assign("thank-you.html");
+    });
+  });
+
+  // 10. Non-PDF Demo Forms (Home Worth)
   document.querySelectorAll("[data-demo-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -335,21 +471,11 @@
         return;
       }
 
-      const kind = form.getAttribute("data-demo-form");
       const firstName = (form.querySelector("[name='firstName']") || {}).value || "there";
-
-      const buyerGuideTitle = (cfg.buyerGuide && cfg.buyerGuide.title) || "the Home Buyer's Guide";
-      const localGuideTitle = (cfg.localGuide && cfg.localGuide.title) || "the Weekend Guide";
       const realtorFirstName = (cfg.realtor && cfg.realtor.firstName) || "Your agent";
 
       if (feedback) {
-        if (kind === "buyer-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of ${buyerGuideTitle} is on its way to your inbox.`;
-        } else if (kind === "local-guide") {
-          feedback.textContent = `Thanks, ${firstName}! Your copy of ${localGuideTitle} is on its way.`;
-        } else {
-          feedback.textContent = `Thank you, ${firstName}! ${realtorFirstName} received your home details and will reply personally with your local market analysis.`;
-        }
+        feedback.textContent = `Thank you, ${firstName}! ${realtorFirstName} received your home details and will reply personally with your local market analysis.`;
         feedback.classList.add("is-visible");
       }
 

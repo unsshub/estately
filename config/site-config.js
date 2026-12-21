@@ -12,6 +12,7 @@ window.ESTATELY_CONFIG = {
     brokerage: "Exchange Real Estate",
     license: "DRE#2094201",
     regionLabel: "Fresno & Central Valley, California",
+    mapLocation: "Fresno, CA",
     copyrightYear: "2026"
   },
   realtor: {
@@ -19,14 +20,21 @@ window.ESTATELY_CONFIG = {
     firstName: "Sarah",
     title: "Real Estate Professional",
     statsLine: "150+ Transactions · $59M+ Sold",
+    license: "DRE#2094201",
     phoneDisplay: "(559) 660-9876",
     phoneHref: "tel:+15596609876",
+    officePhoneDisplay: "(559) 660-9876",
+    officePhoneHref: "tel:+15596609876",
     email: "sarahturner.realestate@gmail.com",
     emailHref: "mailto:sarahturner.realestate@gmail.com",
     instagramHandle: "@sarahmarg_turner",
     instagramUrl: "https://www.instagram.com/sarahmarg_turner/",
     threadsHandle: "@sarahmarg_turner",
-    threadsUrl: "https://www.threads.com/@sarahmarg_turner"
+    threadsUrl: "https://www.threads.com/@sarahmarg_turner",
+    facebookGroupUrl: "",
+    linkedinUrl: "",
+    youtubeUrl: "",
+    tiktokUrl: ""
   },
   photography: {
     heroPortrait: {

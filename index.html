@@ -108,7 +108,7 @@
           <span class="guide-eyebrow">Free 12-page guide</span>
           <h2 class="h-display h-section">Buying a home in the Central Valley, step by step</h2>
           <p class="lead" style="margin-top: 1rem;">
-            My free guide walks you through the whole process in plain English, from pre-approval and contingencies to the day you get your keys. Tell me where to send it.
+            My free guide walks you through the whole process in plain English, from pre-approval and contingencies to the day you get your keys. Enter your name and email below for instant access.
           </p>
 
           <div class="guide-preview-card">
@@ -124,8 +124,8 @@
         </div>
 
         <div class="form-card" data-sc-in>
-          <h3 class="form-card__title">Where should I send it?</h3>
-          <form class="field-stack" data-demo-form="buyer-guide" novalidate>
+          <h3 class="form-card__title">Get your free guide</h3>
+          <form class="field-stack" data-lead-magnet-form="buyer-guide" novalidate>
             <div class="field">
               <label for="bg-name">First name</label>
               <input id="bg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
@@ -134,13 +134,9 @@
               <label for="bg-email">Email</label>
               <input id="bg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
             </div>
-            <label class="checkbox-row">
-              <input type="checkbox" name="updates">
-              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
-            </label>
-            <button type="submit" class="btn btn--primary btn--full">Send me the guide</button>
+            <button type="submit" class="btn btn--primary btn--full">Get the free guide</button>
             <p class="form-footnote">
-              I&rsquo;ll email you the guide and may follow up about your home search.
+              Instant PDF access on the next page.
               <button type="button" data-open-privacy>Privacy notice</button>
             </p>
             <div class="form-feedback" role="status" aria-live="polite"></div>
@@ -390,51 +386,29 @@
 
         <div class="communities-layout">
           <div class="map-card" data-sc-in>
-            <svg class="region-map" viewBox="0 0 460 340" role="img" aria-label="Interactive map of Fresno and Central Valley communities">
-              <!-- Soft regional ground & San Joaquin River / Millerton Lake shapes -->
-              <rect width="460" height="340" fill="#F7F4F0"/>
-              <path d="M332 42 C358 46, 382 36, 408 54 C416 68, 396 86, 368 84 C342 82, 322 64, 332 42 Z" fill="#BDD1E0" opacity="0.88"/>
-              <path d="M40 132 Q125 128 210 112 T345 72" fill="none" stroke="#BDD1E0" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
-
-              <!-- Subtle highway corridors (Hwy 99, Hwy 41, Hwy 180) -->
-              <path d="M68 48 Q165 135 232 192 T338 326" fill="none" stroke="#91AEC7" stroke-width="2.6"/>
-              <path d="M238 30 Q235 125 228 190 T222 325" fill="none" stroke="#91AEC7" stroke-width="2.2" stroke-dasharray="5 5"/>
-              <path d="M48 198 Q185 186 275 196 T430 222" fill="none" stroke="#91AEC7" stroke-width="1.8" opacity="0.75"/>
-
-              <!-- Reference markers -->
-              <text x="348" y="64" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">Millerton Lake</text>
-              <text x="152" y="100" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#4A6D8C">San Joaquin River</text>
-              <text x="328" y="318" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#554046" opacity="0.75">Hwy 99</text>
-              <text x="246" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#554046" opacity="0.75">Hwy 41</text>
-
-              <!-- Interactive Town Pins -->
-              <g class="map-pin is-selected" data-town-pin="fresno" tabindex="0" role="button" aria-label="Select Fresno">
-                <circle class="map-pin__ring" cx="228" cy="176" r="20"/>
-                <circle class="map-pin__dot" cx="228" cy="176" r="8"/>
-                <text class="map-pin__label" x="210" y="180" text-anchor="end">Fresno</text>
-              </g>
-              <g class="map-pin" data-town-pin="clovis" tabindex="0" role="button" aria-label="Select Clovis">
-                <circle class="map-pin__ring" cx="292" cy="148" r="20"/>
-                <circle class="map-pin__dot" cx="292" cy="148" r="8"/>
-                <text class="map-pin__label" x="292" y="130" text-anchor="middle">Clovis</text>
-              </g>
-              <g class="map-pin" data-town-pin="madera" tabindex="0" role="button" aria-label="Select Madera">
-                <circle class="map-pin__ring" cx="132" cy="108" r="20"/>
-                <circle class="map-pin__dot" cx="132" cy="108" r="8"/>
-                <text class="map-pin__label" x="132" y="90" text-anchor="middle">Madera</text>
-              </g>
-              <g class="map-pin" data-town-pin="sanger" tabindex="0" role="button" aria-label="Select Sanger">
-                <circle class="map-pin__ring" cx="346" cy="218" r="20"/>
-                <circle class="map-pin__dot" cx="346" cy="218" r="8"/>
-                <text class="map-pin__label" x="346" y="244" text-anchor="middle">Sanger</text>
-              </g>
-              <g class="map-pin" data-town-pin="selma" tabindex="0" role="button" aria-label="Select Selma">
-                <circle class="map-pin__ring" cx="286" cy="276" r="20"/>
-                <circle class="map-pin__dot" cx="286" cy="276" r="8"/>
-                <text class="map-pin__label" x="266" y="280" text-anchor="end">Selma</text>
-              </g>
-            </svg>
-            <p class="map-caption">Select any community on the map or list to see local commute access and neighborhood character.</p>
+            <div class="map-embed-wrap">
+              <iframe
+                id="clientMapFrame"
+                class="map-embed-frame"
+                title="Google Map of Fresno &amp; Central Valley, California"
+                src="https://maps.google.com/maps?q=Fresno%2C%20CA&amp;t=&amp;z=11&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="map-card__footer">
+              <p class="map-caption" data-config-text="brand.regionLabel">Fresno &amp; Central Valley, California</p>
+              <a
+                id="mapFallbackLink"
+                class="map-fallback-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Fresno%2C%20CA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on Google Maps &nearr;
+              </a>
+            </div>
           </div>
 
           <div class="town-list" id="townList">
@@ -535,8 +509,8 @@
         </div>
 
         <div class="form-card" data-sc-in>
-          <h3 class="form-card__title">Where should I send it?</h3>
-          <form class="field-stack" data-demo-form="local-guide" novalidate>
+          <h3 class="form-card__title">Get the free guide</h3>
+          <form class="field-stack" data-lead-magnet-form="local-guide" novalidate>
             <div class="field">
               <label for="lg-name">First name</label>
               <input id="lg-name" name="firstName" type="text" autocomplete="given-name" required placeholder="Alex">
@@ -545,13 +519,9 @@
               <label for="lg-email">Email</label>
               <input id="lg-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
             </div>
-            <label class="checkbox-row">
-              <input type="checkbox" name="updates">
-              <span>Also send me occasional local market updates. I can unsubscribe anytime.</span>
-            </label>
-            <button type="submit" class="btn btn--primary btn--full">Send me the weekend guide</button>
+            <button type="submit" class="btn btn--primary btn--full">Get the free guide</button>
             <p class="form-footnote">
-              I&rsquo;ll email you the seasonal guide and may follow up about real estate in the area.
+              Instant PDF access on the next page.
               <button type="button" data-open-privacy>Privacy notice</button>
             </p>
             <div class="form-feedback" role="status" aria-live="polite"></div>
@@ -578,15 +548,20 @@
           <p class="bio-text">
             Whether it is your first home or your next move across the Valley, I walk with you from our very first conversation through closing day so you always know what is happening and why.
           </p>
-          <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="bio-social" data-config-href="realtor.instagramUrl">
-            Follow along on Instagram <span data-config-text="realtor.instagramHandle">@sarahmarg_turner</span> &rarr;
-          </a>
+          <div class="bio-social-links">
+            <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="bio-social" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">
+              Follow along on Instagram <span data-config-text="realtor.instagramHandle">@sarahmarg_turner</span> &rarr;
+            </a>
+            <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="bio-social" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">
+              Follow on Threads <span data-config-text="realtor.threadsHandle">@sarahmarg_turner</span> &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 8. Local Social Callout (Icy Blue Highlight Band) -->
-    <section class="band band--icy" aria-label="Follow along on Threads" data-sc-act="flow">
+    <section class="band band--icy" aria-label="Follow along on Threads" data-sc-act="flow" data-social-link="realtor.threadsUrl">
       <div class="wrap community-callout" data-sc-in>
         <div>
           <h2 class="h-display h-section">Want local updates around Fresno &amp; the Central Valley?</h2>
@@ -594,7 +569,7 @@
             Follow along on Threads at <strong data-config-text="realtor.threadsHandle">@sarahmarg_turner</strong> for Central Valley neighborhood notes, real estate insights, and everyday local updates.
           </p>
         </div>
-        <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-config-href="realtor.threadsUrl">
+        <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">
           Follow on Threads
         </a>
       </div>
@@ -623,13 +598,13 @@
             <span class="contact-card__sub">Direct inbox</span>
           </a>
 
-          <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="contact-card" data-config-href="realtor.instagramUrl">
+          <a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" class="contact-card" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">
             <span class="contact-card__label">Instagram</span>
             <span class="contact-card__value" data-config-text="realtor.instagramHandle">@sarahmarg_turner</span>
             <span class="contact-card__sub">Local homes &amp; tips</span>
           </a>
 
-          <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="contact-card" data-config-href="realtor.threadsUrl">
+          <a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" class="contact-card" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">
             <span class="contact-card__label">Threads</span>
             <span class="contact-card__value" data-config-text="realtor.threadsHandle">@sarahmarg_turner</span>
             <span class="contact-card__sub" data-config-text="brand.brokerage">Exchange Real Estate</span>
@@ -665,6 +640,8 @@
           <li><a href="#about">About</a></li>
           <li><a href="tel:+15596609876" data-config-href="realtor.phoneHref" data-config-text="realtor.phoneDisplay">(559) 660-9876</a></li>
           <li><a href="mailto:sarahturner.realestate@gmail.com" data-config-href="realtor.emailHref">Email</a></li>
+          <li><a href="https://www.instagram.com/sarahmarg_turner/" target="_blank" rel="noopener noreferrer" data-social-link="realtor.instagramUrl" data-config-href="realtor.instagramUrl">Instagram</a></li>
+          <li><a href="https://www.threads.com/@sarahmarg_turner" target="_blank" rel="noopener noreferrer" data-social-link="realtor.threadsUrl" data-config-href="realtor.threadsUrl">Threads</a></li>
           <li><button type="button" data-open-privacy>Privacy notice</button></li>
         </ul>
       </div>
