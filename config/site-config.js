@@ -7,7 +7,7 @@
 
 window.ESTATELY_CONFIG = {
   brand: {
-    name: "Estately",
+    name: "Sarah Turner | Real Estate",
     tagline: "Personal residential real estate guidance",
     brokerage: "Exchange Real Estate",
     license: "DRE#2094201",
