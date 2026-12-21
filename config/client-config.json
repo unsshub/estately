@@ -17,7 +17,6 @@
     "officePhoneDisplay": "919.555.0190",
     "officePhoneHref": "tel:+19195550190",
     "email": "claire@estately.homes",
-    "senderEmail": "Claire Vance <guides@estately.homes>",
     "instagramHandle": "@claire.estately",
     "instagramUrl": "https://instagram.com/",
     "facebookGroupName": "Triangle Families: Weekends, Parks & Local Favorites",
@@ -29,18 +28,7 @@
       "title": "The Triangle Home Buyer's Guide",
       "pdfFile": "public/Buying a Home Guide.pdf",
       "publicPath": "/Buying%20a%20Home%20Guide.pdf",
-      "downloadFilename": "Buying a Home Guide.pdf",
-      "emailSubject": "Your Free Home Buying Guide Is Here!",
-      "emailIntro": "Thank you for requesting our Home Buying Guide.\n\nWe've prepared this guide to help you understand the home-buying process, make informed decisions, and feel more confident throughout your journey."
-    },
-    "local-guide": {
-      "id": "local-guide",
-      "title": "The Triangle Weekend & Neighborhood Guide",
-      "pdfFile": "public/local-guide.pdf",
-      "publicPath": "/local-guide.pdf",
-      "downloadFilename": "Claire-Vance-Triangle-Weekend-Guide.pdf",
-      "emailSubject": "Your Free Triangle Weekend Guide Is Here!",
-      "emailIntro": "Thank you for requesting our Triangle Weekend & Neighborhood Guide.\n\nWe've put together local coffee shops, parks, patios, and seasonal favorites to help you get to know the neighborhoods around town."
+      "downloadFilename": "Buying a Home Guide.pdf"
     }
   }
 }

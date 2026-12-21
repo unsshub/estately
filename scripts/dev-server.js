@@ -4,29 +4,8 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const leadMagnetHandler = require("../api/lead-magnet");
 
 const ROOT = path.resolve(__dirname, "..");
-
-function loadDotEnv(filename) {
-  const filePath = path.join(ROOT, filename);
-  if (!fs.existsSync(filePath)) return;
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const eqIdx = trimmed.indexOf("=");
-    if (eqIdx <= 0) continue;
-    const key = trimmed.slice(0, eqIdx).trim();
-    let val = trimmed.slice(eqIdx + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    if (process.env[key] === undefined) {
-      process.env[key] = val;
-    }
-  }
-}
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -42,14 +21,9 @@ const MIME_TYPES = {
 
 function createServer(options = {}) {
   const rootDir = options.rootDir || ROOT;
-  const apiHandler = options.apiHandler || leadMagnetHandler;
 
-  return http.createServer(async (req, res) => {
+  return http.createServer((req, res) => {
     const urlPath = (req.url || "/").split("?")[0];
-
-    if (urlPath === "/api/lead-magnet") {
-      return apiHandler(req, res);
-    }
 
     let decodedPath;
     try {
@@ -72,14 +46,6 @@ function createServer(options = {}) {
       return;
     }
 
-    // Never serve server-only files or env files statically
-    const blockedPrefixes = ["api/", "lib/", "data/", "supabase/", ".env"];
-    if (blockedPrefixes.some((prefix) => relativePath.startsWith(prefix))) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
-    }
-
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
       const ext = path.extname(filePath).toLowerCase();
       res.writeHead(200, {
@@ -96,8 +62,6 @@ function createServer(options = {}) {
 }
 
 if (require.main === module) {
-  loadDotEnv(".env");
-  loadDotEnv(".env.local");
   const port = Number(process.env.PORT) || 3000;
   const server = createServer();
   server.listen(port, "127.0.0.1", () => {

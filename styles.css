@@ -1668,6 +1668,101 @@ button, input, textarea {
 }
 
 /* ==========================================================================
+   Thank-You Page
+   ========================================================================== */
+.thank-you-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+}
+
+.thank-you-main {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background: linear-gradient(180deg, var(--bg-highlight-soft) 0%, var(--bg-main) 100%);
+}
+
+.thank-you-card {
+  max-width: 560px;
+  margin-inline: auto;
+  background-color: var(--brand-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  text-align: center;
+}
+
+.thank-you-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-highlight-soft);
+  color: var(--brand-burgundy);
+}
+
+.thank-you-card__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-secondary-deep);
+}
+
+.thank-you-card__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  line-height: 1.15;
+  color: var(--brand-burgundy);
+}
+
+.thank-you-card__copy {
+  margin: 1rem auto 0;
+  max-width: 40ch;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.thank-you-card__actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thank-you-card__btn {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+}
+
+.thank-you-card__back {
+  color: var(--brand-burgundy);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.thank-you-card__back:hover {
+  text-decoration: underline;
+}
+
+.thank-you-footer {
+  padding-block: 1.5rem;
+}
+
+/* ==========================================================================
    Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

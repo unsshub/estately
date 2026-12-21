@@ -1,9 +1,4 @@
 {
-  "functions": {
-    "api/lead-magnet.js": {
-      "includeFiles": "{public/*.pdf,config/client-config.json}"
-    }
-  },
   "rewrites": [
     {
       "source": "/:file(.*\\.pdf)",
