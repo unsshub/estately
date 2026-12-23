@@ -7,62 +7,64 @@
 
 window.ESTATELY_CONFIG = {
   brand: {
-    name: "Sarah Turner | Real Estate",
-    tagline: "Personal residential real estate guidance",
-    brokerage: "Exchange Real Estate",
-    license: "DRE#2094201",
-    regionLabel: "Fresno & Central Valley, California",
-    mapLocation: "Fresno, CA",
+    name: "Raquel | Real Estate",
+    tagline: "Veterans · New Construction · Relocation",
+    brokerage: "",
+    license: "",
+    regionLabel: "North Phoenix & Northwest Valley, AZ",
+    mapLocation: "North Phoenix, AZ",
     copyrightYear: "2026"
   },
   realtor: {
-    fullName: "Sarah Turner",
-    firstName: "Sarah",
-    title: "Real Estate Professional",
-    statsLine: "150+ Transactions · $59M+ Sold",
-    license: "DRE#2094201",
-    phoneDisplay: "(559) 660-9876",
-    phoneHref: "tel:+15596609876",
-    officePhoneDisplay: "(559) 660-9876",
-    officePhoneHref: "tel:+15596609876",
-    email: "sarahturner.realestate@gmail.com",
-    emailHref: "mailto:sarahturner.realestate@gmail.com",
-    instagramHandle: "@sarahmarg_turner",
-    instagramUrl: "https://www.instagram.com/sarahmarg_turner/",
-    threadsHandle: "@sarahmarg_turner",
-    threadsUrl: "https://www.threads.com/@sarahmarg_turner",
+    fullName: "Raquel",
+    firstName: "Raquel",
+    title: "Northwest Valley & North Phoenix Realtor",
+    statsLine: "North Phoenix & Northwest Valley, AZ · Veterans, New Construction & Relocation",
+    license: "",
+    phoneDisplay: "",
+    phoneHref: "",
+    officePhoneDisplay: "",
+    officePhoneHref: "",
+    email: "",
+    emailHref: "",
+    bookingUrl: "https://linktr.ee/raquelvrealty",
+    instagramHandle: "@raquelvrealtor",
+    instagramUrl: "https://www.instagram.com/raquelvrealtor/",
+    threadsHandle: "@raquelvrealtor",
+    threadsUrl: "https://www.threads.com/@raquelvrealtor",
     facebookGroupUrl: "",
     linkedinUrl: "",
     youtubeUrl: "",
-    tiktokUrl: ""
+    tiktokHandle: "@raquelvrealty",
+    tiktokUrl: "https://www.tiktok.com/@raquelvrealty"
   },
   photography: {
     heroPortrait: {
-      src: "assets/sarah-turner-hero.jpg",
-      alt: "Sarah Turner smiling on the sunlit front porch of a craftsman home"
+      src: "assets/raquel.jpg",
+      alt: "Raquel, Northwest Valley & North Phoenix Realtor"
     },
     heroBackdrop: {
       src: "assets/hero-home-bg.jpg",
-      alt: "Sunlit craftsman family home with white siding and blue hydrangeas"
+      alt: "Sunlit family home with bright exterior and landscaped front yard"
     },
     buyingInterior: {
       src: "assets/buying-living.jpg",
-      alt: "Bright open-concept craftsman living room and kitchen island bathed in afternoon sunlight"
+      alt: "Bright open-concept living room and kitchen island bathed in afternoon sunlight"
     },
     aboutPortrait: {
-      src: "assets/sarah-turner-about.jpg",
-      alt: "Sarah Turner smiling warmly in natural afternoon light"
+      src: "assets/raquel.jpg",
+      alt: "Raquel, Northwest Valley & North Phoenix Realtor"
     }
   },
   buyerGuide: {
-    title: "The Fresno & Central Valley Home Buyer's Guide",
+    title: "The North Phoenix & Northwest Valley Home Buyer's Guide",
     pages: [
       {
         label: "Page 1 of 12",
         heading: "Before you ever tour a house",
-        body: "How to set a comfortable monthly payment, compare local lenders, and get a true pre-approval letter that gives sellers confidence from day one.",
+        body: "How to set a comfortable monthly payment, compare VA and conventional loan options, and get a true pre-approval letter that gives sellers and builders confidence from day one.",
         bullets: [
-          "Monthly budget worksheet beyond principal and interest",
+          "Monthly budget worksheet including taxes, insurance, and HOA fees",
           "Questions to ask a local lender before locking a rate",
           "What to keep untouched in your bank accounts"
         ]
@@ -70,109 +72,109 @@ window.ESTATELY_CONFIG = {
       {
         label: "Page 5 of 12",
         heading: "Walking a home with clear eyes",
-        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, HVAC condition, and neighborhood resale matter far more.",
+        body: "Paint and light fixtures are easy to change. Floor plan flow, desert sun exposure, roof age, HVAC condition, builder incentives, and neighborhood resale matter far more.",
         bullets: [
-          "Room-by-room walkthrough checklist for busy showings",
+          "Room-by-room walkthrough checklist for resale and new construction",
           "Red flags vs. simple weekend fixes",
-          "How California inspection, loan, and appraisal contingencies work"
+          "How Arizona inspections, builder walkthroughs, and contingencies work"
         ]
       },
       {
         label: "Page 10 of 12",
         heading: "From accepted offer to keys in hand",
-        body: "A plain-English calendar of every milestone during your 30-day escrow period so you never wonder what comes next or who to call.",
+        body: "A plain-English calendar of every milestone from inspection period to closing table so you never wonder what comes next or who to call.",
         bullets: [
-          "Inspection, repair requests, and appraisal checkpoints",
-          "Final walk-through list for the morning of closing",
-          "Utility transfer and moving-week reminders"
+          "Inspection, repair negotiations, and appraisal checkpoints",
+          "Final walk-through list before closing day",
+          "Utility transfer and Arizona relocation-week reminders"
         ]
       }
     ]
   },
   localGuide: {
-    title: "The Fresno & Central Valley Weekend Guide",
+    title: "The North Phoenix & Northwest Valley Weekend Guide",
     pages: [
       {
-        label: "Part 1 · Coffee & Morning Walks",
-        heading: "Saturday mornings around town",
-        body: "Favorite neighborhood coffee spots, river trailheads, and shady parks across Fresno, Clovis, and nearby Central Valley communities.",
+        label: "Part 1 · Coffee & Desert Trails",
+        heading: "Saturday mornings in North Phoenix & the Northwest Valley",
+        body: "Favorite local coffee roasters, scenic Sonoran desert hikes, and family parks across North Phoenix, Peoria, Glendale, Surprise, and Anthem.",
         bullets: [
-          "Morning walks along the San Joaquin River Parkway and Woodward Park",
-          "Local bakeries and coffee roasters worth the weekend stop",
-          "Certified farmers markets across Fresno and Old Town Clovis"
+          "Morning hikes along the Sonoran Preserve and White Tank trails",
+          "Local coffee shops and bakeries worth the weekend stop",
+          "Community farmers' markets and neighborhood parks"
         ]
       },
       {
-        label: "Part 2 · Dinner & Local Shops",
-        heading: "Easy weeknight spots and patios",
-        body: "Neighborhood restaurants where families feel welcome, independent shops, and walkable streets that come alive on Friday nights.",
+        label: "Part 2 · Dining & Local Shops",
+        heading: "Easy weeknight spots and sunlit patios",
+        body: "Neighborhood restaurants where families feel welcome, shopping districts like Desert Ridge and Arrowhead, and patios built for Arizona evenings.",
         bullets: [
-          "Old Town Clovis shops, antique rows, and patio dining",
-          "Fig Garden Village and Tower District local favorites",
-          "Blossom Trail stops and family-friendly Central Valley outings"
+          "Desert Ridge, Norterra, and Westgate dining and patios",
+          "Local shops and neighborhood favorites across the Northwest Valley",
+          "Family-friendly outings under the Arizona sun"
         ]
       },
       {
         label: "Part 3 · Seasonal Calendar",
         heading: "Events worth putting on the fridge",
-        body: "Spring Blossom Trail drives, summer outdoor markets, autumn harvest gatherings, and hometown traditions across the Valley.",
+        body: "Spring training baseball, outdoor art markets, desert wildflower season, and community traditions across North Phoenix and the Northwest Valley.",
         bullets: [
-          "Friday night farmers markets and outdoor lawn concerts",
-          "Seasonal orchard stands, pumpkin patches, and community festivals",
-          "Easy day trips toward Millerton Lake and the Sierra foothills"
+          "Spring training games in Peoria, Glendale, and Surprise",
+          "Fall and winter outdoor markets and arts festivals",
+          "Holiday lights and neighborhood gatherings"
         ]
       }
     ]
   },
   communities: [
     {
-      id: "fresno",
-      name: "Fresno",
-      county: "Fresno County",
-      summary: "Tree-lined streets in Fig Garden, Woodward Park trails, vibrant dining in the Tower District, and established neighborhoods with everyday convenience.",
-      commute: "Central Valley hub · Easy Hwy 41 & Hwy 99 access",
-      feel: "Established, diverse neighborhoods, park-connected",
+      id: "north-phoenix",
+      name: "North Phoenix & Desert Ridge",
+      county: "Maricopa County · Loop 101 & I-17",
+      summary: "Master-planned desert communities, vibrant shopping and dining at Desert Ridge and Norterra, scenic Sonoran Preserve trails, and strong resale appeal.",
+      commute: "Direct Loop 101 & I-17 access · 25 min to Sky Harbor",
+      feel: "Vibrant, scenic, well-connected",
       mapX: 228,
       mapY: 176
     },
     {
-      id: "clovis",
-      name: "Clovis",
-      county: "Fresno County",
-      summary: "Known for Old Town Clovis charm, highly regarded Clovis Unified schools, the Dry Creek Trail, and welcoming residential neighborhoods.",
-      commute: "15 min to North Fresno · 20 min to Downtown Fresno",
-      feel: "Hometown charm, trails, family-centered",
+      id: "peoria",
+      name: "Peoria",
+      county: "Northwest Valley · Vistancia to Arrowhead",
+      summary: "Top-rated master-planned communities like Vistancia, newer construction options, Lake Pleasant recreation, and family-friendly parks.",
+      commute: "Loop 101 & Loop 303 access · Easy Luke AFB commute",
+      feel: "Modern, family-centered, outdoor-ready",
+      mapX: 170,
+      mapY: 155
+    },
+    {
+      id: "glendale",
+      name: "Glendale",
+      county: "Northwest Valley · Arrowhead & Westgate",
+      summary: "Established residential neighborhoods, Arrowhead Ranch amenities, entertainment at Westgate, and convenient commuter links across the Valley.",
+      commute: "Loop 101 & US-60 · Close to Luke AFB",
+      feel: "Lively, convenient, established",
+      mapX: 252,
+      mapY: 210
+    },
+    {
+      id: "surprise",
+      name: "Surprise",
+      county: "Northwest Valley · Loop 303 Corridor",
+      summary: "Spacious newer homes, active new-construction communities, spring training baseball, and strong appeal for relocating families and military buyers.",
+      commute: "Loop 303 & US-60 · 15 min to Luke AFB",
+      feel: "Spacious, growing, welcoming",
+      mapX: 165,
+      mapY: 260
+    },
+    {
+      id: "anthem",
+      name: "Anthem & Tramonto",
+      county: "North I-17 Corridor",
+      summary: "Resort-style master-planned living surrounded by desert mountain views, community centers, parks, and peaceful neighborhoods north of Phoenix.",
+      commute: "Direct I-17 access · North Valley gateway",
+      feel: "Peaceful, scenic, community-focused",
       mapX: 292,
-      mapY: 148
-    },
-    {
-      id: "madera",
-      name: "Madera",
-      county: "Madera County",
-      summary: "Growing master-planned communities along the Highway 41 corridor, Madera Ranchos acreage, and quick access north of the San Joaquin River.",
-      commute: "20 min to North Fresno · Direct Hwy 41 & 99 access",
-      feel: "Spacious, newer communities, open skies",
-      mapX: 132,
-      mapY: 108
-    },
-    {
-      id: "sanger",
-      name: "Sanger",
-      county: "Fresno County",
-      summary: "Small-town warmth east of Fresno along the Fresno County Blossom Trail, with quiet streets and an easy drive toward the Sierra foothills.",
-      commute: "22 min to Downtown Fresno · Hwy 180 corridor",
-      feel: "Small-town pace, orchard views, foothills gateway",
-      mapX: 346,
-      mapY: 218
-    },
-    {
-      id: "selma",
-      name: "Selma",
-      county: "Fresno County",
-      summary: "Historic South Valley community along Highway 99 with tree-shaded residential streets, neighborhood parks, and strong hometown pride.",
-      commute: "20 min to Downtown Fresno · Direct Hwy 99 access",
-      feel: "Friendly, classic Valley character, great value",
-      mapX: 286,
       mapY: 276
     }
   ]

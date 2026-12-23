@@ -196,29 +196,39 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     });
 
     const visibleSocial = socialLinks.filter((l) => !l.hidden);
-    assert.ok(visibleSocial.length >= 6, "Expected visible Instagram and Threads links across bio, contact, and footer");
+    assert.ok(visibleSocial.length >= 9, "Expected visible Instagram, Threads, and TikTok links across utility bar, bio, contact, and footer");
 
     for (const link of visibleSocial) {
       assert.equal(link.target, "_blank", `Social link ${link.key} must open in a new tab`);
       assert.match(link.rel || "", /noopener/, `Social link ${link.key} must include rel=noopener`);
       if (link.key === "realtor.instagramUrl") {
-        assert.equal(link.href, "https://www.instagram.com/sarahmarg_turner/");
+        assert.equal(link.href, "https://www.instagram.com/raquelvrealtor/");
       } else if (link.key === "realtor.threadsUrl") {
-        assert.equal(link.href, "https://www.threads.com/@sarahmarg_turner");
+        assert.equal(link.href, "https://www.threads.com/@raquelvrealtor");
+      } else if (link.key === "realtor.tiktokUrl") {
+        assert.equal(link.href, "https://www.tiktok.com/@raquelvrealty");
       } else {
         assert.fail(`Unexpected visible social link: ${link.key}`);
       }
     }
 
-    // Unprovided Facebook link/section must be hidden and no generic social URLs remain
+    // Unprovided Facebook link and missing phone/email contact links must be hidden
     const fbLinks = socialLinks.filter((l) => l.key === "realtor.facebookGroupUrl");
     assert.ok(fbLinks.length > 0 && fbLinks.every((l) => l.hidden), "Unprovided Facebook link must be hidden");
+
+    const contactStates = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll("[data-contact-link]")).map((el) => ({
+        key: el.getAttribute("data-contact-link"),
+        hidden: el.hasAttribute("hidden") || getComputedStyle(el).display === "none"
+      }));
+    });
+    assert.ok(contactStates.length > 0 && contactStates.every((c) => c.hidden), "Missing phone and email links must be hidden");
 
     const allHrefs = await page.evaluate(() =>
       Array.from(document.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"))
     );
     for (const href of allHrefs) {
-      assert.doesNotMatch(href, /^https?:\/\/(www\.)?(fb\.com|facebook\.com|ig\.com|instagram\.com)\/?$/i);
+      assert.doesNotMatch(href, /^https?:\/\/(www\.)?(fb\.com|facebook\.com|ig\.com|instagram\.com|tiktok\.com)\/?$/i);
     }
 
     // Desktop map check
@@ -229,14 +239,14 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     assert.ok(desktopBox && desktopBox.width > 300 && desktopBox.height >= 260, "Desktop map must render with visible dimensions");
     assert.equal(
       await mapFrame.getAttribute("src"),
-      "https://maps.google.com/maps?q=Fresno%2C%20CA&t=&z=11&ie=UTF8&iwloc=&output=embed"
+      "https://maps.google.com/maps?q=North%20Phoenix%2C%20AZ&t=&z=11&ie=UTF8&iwloc=&output=embed"
     );
 
     const fallbackLink = page.locator("#mapFallbackLink");
     await fallbackLink.waitFor({ state: "visible" });
     assert.equal(
       await fallbackLink.getAttribute("href"),
-      "https://www.google.com/maps/search/?api=1&query=Fresno%2C%20CA"
+      "https://www.google.com/maps/dir/?api=1&destination=North%20Phoenix%2C%20AZ"
     );
     assert.equal(await fallbackLink.getAttribute("target"), "_blank");
     await desktopCtx.close();
