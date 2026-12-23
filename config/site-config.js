@@ -7,30 +7,30 @@
 
 window.ESTATELY_CONFIG = {
   brand: {
-    name: "Juan Guzman | Real Estate",
-    tagline: "Licensed NJ & PA Realtor® · eXp Realty",
-    brokerage: "eXp Realty",
+    name: "Mariana Stuart | Real Estate",
+    tagline: "Licensed Florida Realtor® · Architect & Urban Planner",
+    brokerage: "",
     license: "",
-    regionLabel: "New Jersey & Pennsylvania",
-    mapLocation: "New Jersey & Pennsylvania",
+    regionLabel: "Orlando, FL",
+    mapLocation: "Orlando, FL",
     copyrightYear: "2026"
   },
   realtor: {
-    fullName: "Juan Guzman",
-    firstName: "Juan",
-    title: "Licensed NJ & PA Realtor®",
-    statsLine: "Licensed NJ & PA Realtor® · eXp Realty",
+    fullName: "Mariana Stuart",
+    firstName: "Mariana",
+    title: "Licensed Florida Realtor®",
+    statsLine: "Licensed Florida Realtor® · Architect & Urban Planner (Since 2016)",
     license: "",
-    phoneDisplay: "609-251-8351",
-    phoneHref: "tel:+16092518351",
+    phoneDisplay: "",
+    phoneHref: "",
     officePhoneDisplay: "",
     officePhoneHref: "",
-    email: "juan.guzman.312385@exprealty.com",
-    emailHref: "mailto:juan.guzman.312385@exprealty.com",
-    instagramHandle: "@juanguzmanrealestatenj_pa",
-    instagramUrl: "https://www.instagram.com/juanguzmanrealestatenj_pa/",
-    threadsHandle: "@juanguzmanrealestatenj_pa",
-    threadsUrl: "https://www.threads.com/@juanguzmanrealestatenj_pa",
+    email: "",
+    emailHref: "",
+    instagramHandle: "@realtor.marianastuart",
+    instagramUrl: "https://www.instagram.com/realtor.marianastuart/",
+    threadsHandle: "",
+    threadsUrl: "",
     facebookGroupUrl: "",
     linkedinUrl: "",
     youtubeUrl: "",
@@ -39,8 +39,8 @@ window.ESTATELY_CONFIG = {
   },
   photography: {
     heroPortrait: {
-      src: "assets/juan-guzman.jpg",
-      alt: "Juan Guzman, Licensed NJ & PA Realtor® with eXp Realty"
+      src: "assets/mariana-stuart.jpg",
+      alt: "Mariana Stuart, Licensed Florida Realtor® and Architect in Orlando, FL"
     },
     heroBackdrop: {
       src: "assets/hero-home-bg.jpg",
@@ -51,31 +51,31 @@ window.ESTATELY_CONFIG = {
       alt: "Bright open-concept living room and kitchen island bathed in afternoon sunlight"
     },
     aboutPortrait: {
-      src: "assets/juan-guzman.jpg",
-      alt: "Juan Guzman, Licensed NJ & PA Realtor® with eXp Realty"
+      src: "assets/mariana-stuart.jpg",
+      alt: "Mariana Stuart, Licensed Florida Realtor® and Architect in Orlando, FL"
     }
   },
   buyerGuide: {
-    title: "The NJ & PA Home Buyer's Guide",
+    title: "The Orlando Home Buyer's Guide",
     pages: [
       {
         label: "Page 1 of 12",
         heading: "Before you ever tour a house",
-        body: "How to set a comfortable monthly payment, compare local loan options, and get a true pre-approval letter that gives sellers confidence from day one.",
+        body: "How to set a comfortable monthly payment, compare local and international buyer financing options, and get a true pre-approval letter that gives sellers confidence from day one.",
         bullets: [
-          "Monthly budget worksheet including property taxes, insurance, and HOA fees",
+          "Monthly budget worksheet including insurance, property taxes, and HOA or CDD fees",
           "Questions to ask a local lender before locking a rate",
           "What to keep untouched in your bank accounts"
         ]
       },
       {
         label: "Page 5 of 12",
-        heading: "Walking a home with clear eyes",
-        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, HVAC condition, and neighborhood resale matter far more.",
+        heading: "Walking a home with an architect's eye",
+        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, architectural quality, roof age, A/C condition, and neighborhood resale matter far more.",
         bullets: [
           "Room-by-room walkthrough checklist for busy showings",
-          "Red flags vs. simple weekend fixes",
-          "How NJ attorney review, PA inspections, and contingencies work"
+          "Red flags vs. simple design upgrades",
+          "How Florida inspections, 4-point checks, and contingencies work"
         ]
       },
       {
@@ -85,41 +85,41 @@ window.ESTATELY_CONFIG = {
         bullets: [
           "Inspection, repair negotiations, and appraisal checkpoints",
           "Final walk-through list before closing day",
-          "Utility transfer and moving-week reminders"
+          "Utility transfer and Orlando moving-week reminders"
         ]
       }
     ]
   },
   localGuide: {
-    title: "The NJ & PA Weekend Guide",
+    title: "The Orlando Weekend Guide",
     pages: [
       {
         label: "Part 1 · Coffee & Morning Walks",
-        heading: "Saturday mornings across NJ & PA",
-        body: "Favorite local coffee roasters, Delaware River trails, and tree-lined parks across Central & South New Jersey and Eastern Pennsylvania.",
+        heading: "Saturday mornings around Orlando",
+        body: "Favorite local coffee roasters, lakeside trails, and sunny neighborhood parks across Orlando's most vibrant communities.",
         bullets: [
-          "Morning walks along riverfront paths and regional parks",
-          "Local bakeries and coffee shops worth the weekend stop",
+          "Morning walks around Lake Eola, Winter Park, and Lake Nona trails",
+          "Local bakeries and coffee spots worth the weekend stop",
           "Neighborhood farmers' markets and local artisan stalls"
         ]
       },
       {
         label: "Part 2 · Dining & Local Shops",
-        heading: "Easy weeknight spots and downtown streets",
-        body: "Neighborhood restaurants where families feel welcome, independent shops, and walkable town centers across NJ and PA.",
+        heading: "Easy weeknight spots and patios",
+        body: "Neighborhood restaurants where families feel welcome, independent boutiques on Park Avenue, and walkable districts that come alive on Friday nights.",
         bullets: [
-          "Downtown dining, cafes, and seasonal patios",
-          "Local shops from Princeton and Cherry Hill to Philadelphia and Bucks County",
-          "Family-friendly outings across both sides of the river"
+          "Winter Park, Dr. Phillips, and Lake Nona dining and patios",
+          "Local shops and neighborhood favorites across Greater Orlando",
+          "Family-friendly outings under the Florida sun"
         ]
       },
       {
         label: "Part 3 · Seasonal Calendar",
         heading: "Events worth putting on the fridge",
-        body: "Spring street fairs, summer shore and river days, autumn foliage drives, and community traditions across New Jersey and Pennsylvania.",
+        body: "Outdoor art festivals, spring market weekends, natural springs escapes, and community traditions across Orlando.",
         bullets: [
-          "Spring and fall outdoor markets and arts festivals",
-          "Parks, trails, and weekend day trips across NJ & PA",
+          "Spring and fall outdoor markets and Winter Park arts festivals",
+          "Natural springs, parks, and weekend day trips",
           "Holiday lights, parades, and neighborhood gatherings"
         ]
       }
@@ -127,52 +127,52 @@ window.ESTATELY_CONFIG = {
   },
   communities: [
     {
-      id: "princeton-mercer",
-      name: "Princeton & Mercer County, NJ",
-      county: "Central New Jersey",
-      summary: "Walkable historic town centers, tree-lined residential streets, parks and trails, and convenient commuter rail access along the Northeast Corridor.",
-      commute: "NJ Transit & I-295 · Between NYC & Philadelphia",
-      feel: "Historic, vibrant, well-connected",
+      id: "lake-nona",
+      name: "Lake Nona",
+      county: "Southeast Orlando · Medical City",
+      summary: "Master-planned modern communities, contemporary architecture, wellness trails, Boxi Park dining, and strong long-term growth.",
+      commute: "10 min to MCO Airport · SR-417 & SR-528 access",
+      feel: "Modern, innovative, family-centered",
       mapX: 228,
       mapY: 176
     },
     {
-      id: "cherry-hill-camden",
-      name: "Cherry Hill & Camden County, NJ",
-      county: "South Jersey",
-      summary: "Established neighborhoods, top shopping and dining corridors, community parks, and quick bridge access into Center City Philadelphia.",
-      commute: "15 min to Philadelphia · I-295, Route 70 & PATCO",
-      feel: "Suburban, convenient, family-centered",
+      id: "winter-park",
+      name: "Winter Park",
+      county: "North Orlando · Chain of Lakes",
+      summary: "Tree-lined brick streets, Park Avenue boutiques and cafes, scenic lakes, architectural charm, and established residential neighborhoods.",
+      commute: "15 min to Downtown Orlando · SunRail & I-4 access",
+      feel: "Architectural, walkable, timeless",
       mapX: 170,
       mapY: 155
     },
     {
-      id: "burlington-county",
-      name: "Burlington County, NJ",
-      county: "Mount Laurel, Moorestown & Marlton",
-      summary: "Spacious suburban homes, charming main streets, parks and recreation, and easy commuting across South Jersey and Eastern PA.",
-      commute: "NJ Turnpike & I-295 · 25 min to Philadelphia",
-      feel: "Spacious, welcoming, community-driven",
+      id: "windermere-dr-phillips",
+      name: "Windermere & Dr. Phillips",
+      county: "Southwest Orlando · Butler Chain of Lakes",
+      summary: "Lakeside neighborhoods, Restaurant Row dining, spacious floor plans, and convenient access to Orlando's major hubs.",
+      commute: "20 min to Downtown Orlando · I-4 & SR-429 access",
+      feel: "Scenic, upscale, welcoming",
       mapX: 252,
       mapY: 210
     },
     {
-      id: "philadelphia",
-      name: "Philadelphia, PA",
-      county: "Greater Philadelphia",
-      summary: "Distinctive city neighborhoods, classic architecture, rich dining and culture, and strong appeal for homebuyers and sellers alike.",
-      commute: "SEPTA, I-95 & I-76 · Minutes from South Jersey bridges",
-      feel: "Energetic, historic, neighborhood-rich",
+      id: "celebration-kissimmee",
+      name: "Celebration & Kissimmee",
+      county: "Osceola County · South Orlando",
+      summary: "New-urbanist town charm in Celebration, vacation and investment home opportunities, walking trails, and sunny resort-style living.",
+      commute: "Direct I-4, US-192 & SR-417 access",
+      feel: "Planned, sunny, opportunity-rich",
       mapX: 165,
       mapY: 260
     },
     {
-      id: "bucks-county",
-      name: "Bucks County, PA",
-      county: "Newtown, Yardley & Langhorne",
-      summary: "Scenic river towns, charming residential neighborhoods, rolling parks, and easy commutes into both New Jersey and Philadelphia.",
-      commute: "I-295 & Route 1 · Right across from Mercer County, NJ",
-      feel: "Scenic, charming, established",
+      id: "downtown-orlando",
+      name: "Downtown Orlando & Thornton Park",
+      county: "Central Orlando · Lake Eola",
+      summary: "Vibrant urban districts, historic bungalows, lakeside parks, independent cafes, and cultural energy at the heart of the city.",
+      commute: "Central Orlando hub · I-4 & SR-408 access",
+      feel: "Vibrant, urban, walkable",
       mapX: 292,
       mapY: 276
     }
