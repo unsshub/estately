@@ -196,24 +196,25 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     });
 
     const visibleSocial = socialLinks.filter((l) => !l.hidden);
-    assert.ok(visibleSocial.length >= 6, "Expected visible Instagram and Threads links across bio, contact, and footer");
+    assert.ok(visibleSocial.length >= 12, "Expected visible Instagram, Threads, Facebook, and TikTok links across utility bar, bio, contact, and footer");
 
     for (const link of visibleSocial) {
       assert.equal(link.target, "_blank", `Social link ${link.key} must open in a new tab`);
       assert.match(link.rel || "", /noopener/, `Social link ${link.key} must include rel=noopener`);
       if (link.key === "realtor.instagramUrl") {
-        assert.equal(link.href, "https://www.instagram.com/paola_fl.realtor/");
+        assert.equal(link.href, "https://www.instagram.com/rupihomz/");
       } else if (link.key === "realtor.threadsUrl") {
-        assert.equal(link.href, "https://www.threads.com/@paola_fl.realtor");
+        assert.equal(link.href, "https://www.threads.com/@rupihomz");
+      } else if (link.key === "realtor.facebookGroupUrl") {
+        assert.equal(link.href, "https://www.facebook.com/rupihomz/");
+      } else if (link.key === "realtor.tiktokUrl") {
+        assert.equal(link.href, "https://www.tiktok.com/@rupihomz");
       } else {
         assert.fail(`Unexpected visible social link: ${link.key}`);
       }
     }
 
-    // Unprovided Facebook link and missing email links must be hidden; supplied phone links must be visible & clickable
-    const fbLinks = socialLinks.filter((l) => l.key === "realtor.facebookGroupUrl");
-    assert.ok(fbLinks.length > 0 && fbLinks.every((l) => l.hidden), "Unprovided Facebook link must be hidden");
-
+    // Supplied phone links must be visible & clickable; missing email links must be hidden
     const contactStates = await page.evaluate(() => {
       return Array.from(document.querySelectorAll("[data-contact-link]")).map((el) => {
         const anchor = el.tagName === "A" ? el : el.querySelector("a");
@@ -227,7 +228,7 @@ test("Social media links point to real client profiles (new tab), hide unprovide
 
     const phoneContacts = contactStates.filter((c) => c.key === "realtor.phoneHref");
     assert.ok(phoneContacts.length >= 3, "Expected phone links in utility bar, contact section, and footer");
-    assert.ok(phoneContacts.every((c) => !c.hidden && c.href === "tel:+18134652770"), "Phone links must be visible and clickable");
+    assert.ok(phoneContacts.every((c) => !c.hidden && c.href === "tel:+19057156661"), "Phone links must be visible and clickable");
 
     const emailContacts = contactStates.filter((c) => c.key === "realtor.emailHref");
     assert.ok(emailContacts.length > 0 && emailContacts.every((c) => c.hidden), "Missing email links must be hidden");
@@ -236,7 +237,7 @@ test("Social media links point to real client profiles (new tab), hide unprovide
       Array.from(document.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"))
     );
     for (const href of allHrefs) {
-      assert.doesNotMatch(href, /^https?:\/\/(www\.)?(fb\.com|facebook\.com|ig\.com|instagram\.com)\/?$/i);
+      assert.doesNotMatch(href, /^https?:\/\/(www\.)?(fb\.com|facebook\.com|ig\.com|instagram\.com|tiktok\.com)\/?$/i);
     }
 
     // Desktop map check
@@ -247,14 +248,14 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     assert.ok(desktopBox && desktopBox.width > 300 && desktopBox.height >= 260, "Desktop map must render with visible dimensions");
     assert.equal(
       await mapFrame.getAttribute("src"),
-      "https://maps.google.com/maps?q=Central%20Florida&t=&z=11&ie=UTF8&iwloc=&output=embed"
+      "https://maps.google.com/maps?q=Greater%20Toronto%20Area%2C%20ON&t=&z=11&ie=UTF8&iwloc=&output=embed"
     );
 
     const fallbackLink = page.locator("#mapFallbackLink");
     await fallbackLink.waitFor({ state: "visible" });
     assert.equal(
       await fallbackLink.getAttribute("href"),
-      "https://www.google.com/maps/dir/?api=1&destination=Central%20Florida"
+      "https://www.google.com/maps/dir/?api=1&destination=Greater%20Toronto%20Area%2C%20ON"
     );
     assert.equal(await fallbackLink.getAttribute("target"), "_blank");
     await desktopCtx.close();
