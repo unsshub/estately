@@ -36,8 +36,8 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 4. FEATURES AND STATUS
 - **Static Estately landing page & scroll choreography** — **Working** (`index.html`, `styles.css`, `app.js`, `engine/scrollcraft.js`).
-- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `Central Florida` + `"Get Directions"` link).
-- **Client social media & contact links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` & `[data-contact-link]` — links to Paola Arenas's real Instagram & Threads profiles in new tabs, clickable `tel:+18134652770` phone links, and automatically hides unprovided social and email links).
+- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `Southwest Florida` + `"Get Directions"` link).
+- **Client social media & contact links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` & `[data-contact-link]` — links to Shontel Pompeus's real Instagram profile in new tabs, clickable `tel:+19418400579` phone and `mailto:shontel.realestate@gmail.com` email links, and automatically hides unprovided social links).
 - **Public PDF hosting (`public/Buying a Home Guide.pdf`)** — **Working locally / Ready for Vercel** (`vercel.json`, `scripts/dev-server.js`).
 - **Simplified PDF opt-in form (`buyer-guide` & `local-guide`)** — **Working** (`index.html`, `app.js` — validates non-empty name and valid email client-side, makes zero API calls, and redirects to `thank-you.html`).
 - **Thank-you page with PDF download (`thank-you.html`)** — **Working** (`thank-you.html`, `styles.css` — displays `"Your free homebuying guide is ready!"` and `"Download Your Free Guide"` button linked to `/Buying%20a%20Home%20Guide.pdf`).
@@ -45,10 +45,11 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 5. SETTINGS AND DEFAULTS
 - **Environment variables / API keys:** None required.
-- `clientId`: `"paola-arenas"` — stored in `config/client-config.json`, read in `app.js`.
-- `brand.mapLocation`: `"Central Florida"` (from `realtor info`: `☀️Central Florida Realtor`) — drives the API-key-free Google Maps embed and `"Get Directions"` link.
-- `realtor.phoneDisplay` / `realtor.phoneHref`: `813-465-2770` / `tel:+18134652770`.
-- `realtor.instagramUrl` / `realtor.threadsUrl`: `https://www.instagram.com/paola_fl.realtor/` and `https://www.threads.com/@paola_fl.realtor` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) and missing email (`emailHref`) remain empty and are hidden automatically.
+- `clientId`: `"shontel-pompeus"` — stored in `config/client-config.json`, read in `app.js`.
+- `brand.mapLocation`: `"Southwest Florida"` (from `realtor info`: `📍Southwest Florida @starlinkrealty`) — drives the API-key-free Google Maps embed and `"Get Directions"` link.
+- `realtor.phoneDisplay` / `realtor.phoneHref`: `(941) 840-0579` / `tel:+19418400579`.
+- `realtor.email` / `realtor.emailHref`: `shontel.realestate@gmail.com` / `mailto:shontel.realestate@gmail.com`.
+- `realtor.instagramUrl`: `https://www.instagram.com/shontelpompeus.realtor/` (`@shontelpompeus.realtor`) — unprovided platforms (`threadsUrl`, `facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) remain empty and are hidden automatically.
 - `leadMagnets["buyer-guide"]`: `pdfFile: "public/Buying a Home Guide.pdf"`, `publicPath: "/Buying%20a%20Home%20Guide.pdf"`, `downloadFilename: "Buying a Home Guide.pdf"` — stored in `config/client-config.json`.
 - `PORT`: default `3000` — read in `scripts/dev-server.js` (optional local dev port).
 
@@ -83,6 +84,8 @@ Estately is a reusable static real estate website designed to be personalized an
 4. Live Vercel check: open `https://<domain>/Buying%20a%20Home%20Guide.pdf`, submit the opt-in form, verify redirect to `/thank-you.html`, and click `"Download Your Free Guide"`.
 
 ## 11. CHANGELOG
+- **2026-12-23** — Personalized `demo/Shontel-Pompeus` for **Shontel Pompeus | Real Estate** (`SWFL Real Estate Agent`, `Starlink Realty`, `Southwest Florida`, `Making your next move your best move.`) from `realtor info` and `Shontel Pompeus.jpeg`: added `assets/shontel-pompeus.jpg` for hero/about portraits, updated branding, Southwest Florida communities, clickable phone (`tel:+19418400579`) and email (`mailto:shontel.realestate@gmail.com`) links, Instagram links (`@shontelpompeus.realtor`), API-key-free Southwest Florida Google Map + `"Get Directions"` link, kept unprovided social profiles hidden, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
+- **2026-12-23** — Personalized `demo/Rupi-kaur` for **Rupi Kaur | Real Estate** (`GTA REALTOR®`, `RE/MAX`, Residential · Commercial · Pre-Con · Investment, `Trusted Guidance. Smart Deals. Real Results.`) from `realtor info` and `assets/Rupi kaur.jpeg`: added `assets/rupi-kaur.jpg` for hero/about portraits, updated branding, Greater Toronto Area neighborhoods, clickable phone links (`tel:+19057156661`), Instagram/Threads/Facebook/TikTok links (`@rupihomz`), API-key-free GTA Google Map + `"Get Directions"` link, kept unprovided email hidden, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-22** — Personalized `demo/Paola-Arenas` for **Paola Arenas | Real Estate** (`Central Florida Realtor`, Buying · Selling Specialist · Investing, `$13M+ in Sales Volume`) from `realtor info` and `assets/Paola Arenas.jpeg`: added `assets/paola-arenas.jpg` for hero/about portraits, updated branding, Central Florida neighborhoods, clickable phone links (`tel:+18134652770`), Instagram/Threads links (`@paola_fl.realtor`), API-key-free Central Florida Google Map + `"Get Directions"` link, kept unprovided email/Facebook hidden, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-21** — Personalized `demo/SARJINDER-KAUR` for **Sarjinder Kaur | Real Estate** (`YEG REALTOR®`, Edmonton, AB) from `realtor info` and `SARJINDER KAUR.jpeg`: added `assets/sarjinder-kaur.jpg` for hero/about portraits, updated branding, Edmonton neighborhoods, Instagram/Threads links, API-key-free Edmonton Google Map + `"Get Directions"` link, added automatic hiding for missing phone/email `[data-contact-link]` elements, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-21** — Updated website brand name on `demo/sarah-turner` from `"Estately"` (via `"Sarah Miller | Real Estate"`) to `"Sarah Turner | Real Estate"` across `config/client-config.json`, `config/site-config.js`, `index.html`, and `thank-you.html` while preserving all technical identifiers and client details.
