@@ -36,8 +36,8 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 4. FEATURES AND STATUS
 - **Static Estately landing page & scroll choreography** — **Working** (`index.html`, `styles.css`, `app.js`, `engine/scrollcraft.js`).
-- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `North Phoenix, AZ` + `"Get Directions"` link).
-- **Client social media & contact links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` & `[data-contact-link]` — links to Raquel's real Instagram, Threads, and TikTok profiles plus `linktr.ee/raquelvrealty` scheduling link in new tabs, and automatically hides unprovided phone, email, and Facebook links).
+- **Interactive Google Map & Peek Inside / Privacy modals** — **Working** (`index.html`, `app.js`: `applyMapLocation`, `selectTown`, `openGuideModal`, `openPrivacy`; responsive API-key-free Google Maps embed for `New Jersey & Pennsylvania` + `"Get Directions"` link).
+- **Client social media & contact links** — **Working** (`config/client-config.json`, `config/site-config.js`, `index.html`, `app.js`: `isValidSocialProfileUrl` & `[data-contact-link]` — links to Juan Guzman's real Instagram & Threads profiles in new tabs, clickable `tel:+16092518351` phone and `mailto:juan.guzman.312385@exprealty.com` email links, and automatically hides unprovided Facebook and TikTok links).
 - **Public PDF hosting (`public/Buying a Home Guide.pdf`)** — **Working locally / Ready for Vercel** (`vercel.json`, `scripts/dev-server.js`).
 - **Simplified PDF opt-in form (`buyer-guide` & `local-guide`)** — **Working** (`index.html`, `app.js` — validates non-empty name and valid email client-side, makes zero API calls, and redirects to `thank-you.html`).
 - **Thank-you page with PDF download (`thank-you.html`)** — **Working** (`thank-you.html`, `styles.css` — displays `"Your free homebuying guide is ready!"` and `"Download Your Free Guide"` button linked to `/Buying%20a%20Home%20Guide.pdf`).
@@ -45,10 +45,11 @@ Estately is a reusable static real estate website designed to be personalized an
 
 ## 5. SETTINGS AND DEFAULTS
 - **Environment variables / API keys:** None required.
-- `clientId`: `"raquel"` — stored in `config/client-config.json`, read in `app.js`.
-- `brand.mapLocation`: `"North Phoenix, AZ"` (from `realtor info`: `North Phoenix | Northwest Valley, AZ`) — drives the API-key-free Google Maps embed and `"Get Directions"` link.
-- `realtor.bookingUrl`: `https://linktr.ee/raquelvrealty` (`Schedule a call`).
-- `realtor.instagramUrl` / `realtor.threadsUrl` / `realtor.tiktokUrl`: `https://www.instagram.com/raquelvrealtor/`, `https://www.threads.com/@raquelvrealtor`, and `https://www.tiktok.com/@raquelvrealty` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`) and missing phone/email (`phoneHref`, `emailHref`) remain empty and are hidden automatically.
+- `clientId`: `"juan-guzman"` — stored in `config/client-config.json`, read in `app.js`.
+- `brand.mapLocation`: `"New Jersey & Pennsylvania"` (from `realtor info`: `Licensed NJ & PA Realtor®`) — drives the API-key-free Google Maps embed and `"Get Directions"` link.
+- `realtor.phoneDisplay` / `realtor.phoneHref`: `609-251-8351` / `tel:+16092518351`.
+- `realtor.email` / `realtor.emailHref`: `juan.guzman.312385@exprealty.com` / `mailto:juan.guzman.312385@exprealty.com`.
+- `realtor.instagramUrl` / `realtor.threadsUrl`: `https://www.instagram.com/juanguzmanrealestatenj_pa/` and `https://www.threads.com/@juanguzmanrealestatenj_pa` — unprovided platforms (`facebookGroupUrl`, `linkedinUrl`, `youtubeUrl`, `tiktokUrl`) remain empty and are hidden automatically.
 - `leadMagnets["buyer-guide"]`: `pdfFile: "public/Buying a Home Guide.pdf"`, `publicPath: "/Buying%20a%20Home%20Guide.pdf"`, `downloadFilename: "Buying a Home Guide.pdf"` — stored in `config/client-config.json`.
 - `PORT`: default `3000` — read in `scripts/dev-server.js` (optional local dev port).
 
@@ -83,6 +84,7 @@ Estately is a reusable static real estate website designed to be personalized an
 4. Live Vercel check: open `https://<domain>/Buying%20a%20Home%20Guide.pdf`, submit the opt-in form, verify redirect to `/thank-you.html`, and click `"Download Your Free Guide"`.
 
 ## 11. CHANGELOG
+- **2026-12-23** — Personalized `demo/Juan-Guzman` for **Juan Guzman | Real Estate** (`Licensed NJ & PA Realtor®`, `eXp Realty`, `New Jersey & Pennsylvania`) from `realtor info` and `Juan Guzman.jpeg`: added `assets/juan-guzman.jpg` for hero/about portraits, updated branding, NJ & PA communities, clickable phone (`tel:+16092518351`) and email (`mailto:juan.guzman.312385@exprealty.com`) links, Instagram & Threads links (`@juanguzmanrealestatenj_pa`), API-key-free NJ & PA Google Map + `"Get Directions"` link, kept unprovided Facebook/TikTok hidden, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-23** — Personalized `demo/Raquel` for **Raquel | Real Estate** (`Northwest Valley & North Phoenix Realtor`, Veterans · New Construction Expert · Relocation Specialist, Buyers & Sellers) from `realtor info` and `Raquel.jpeg`: added `assets/raquel.jpg` for hero/about portraits, added `[data-contact-link]` auto-hiding and `"Get Directions"` map URL in `app.js`, updated branding, North Phoenix & Northwest Valley communities, `linktr.ee/raquelvrealty` scheduling CTAs, Instagram/Threads/TikTok links, API-key-free North Phoenix Google Map + `"Get Directions"` link, kept unprovided phone/email/Facebook hidden, updated E2E tests, and verified `npm run build` + `npm test` (5/5 passing).
 - **2026-12-21** — Updated website brand name on `demo/sarah-turner` from `"Estately"` (via `"Sarah Miller | Real Estate"`) to `"Sarah Turner | Real Estate"` across `config/client-config.json`, `config/site-config.js`, `index.html`, and `thank-you.html` while preserving all technical identifiers and client details.
 - **2026-12-21** — Fixed social media links and map on `feat/pdf-guide-no-api`: wired Sarah Turner's real Instagram (`https://www.instagram.com/sarahmarg_turner/`) and Threads (`https://www.threads.com/@sarahmarg_turner`) URLs opening in new tabs, hid unprovided Facebook/other social links, replaced decorative SVG with a responsive API-key-free Google Maps embed for `Fresno, CA` + `"View on Google Maps"` fallback link, and verified desktop/mobile E2E tests (5/5 passing).

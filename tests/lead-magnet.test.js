@@ -196,33 +196,45 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     });
 
     const visibleSocial = socialLinks.filter((l) => !l.hidden);
-    assert.ok(visibleSocial.length >= 9, "Expected visible Instagram, Threads, and TikTok links across utility bar, bio, contact, and footer");
+    assert.ok(visibleSocial.length >= 6, "Expected visible Instagram and Threads links across utility bar, bio, social callout, contact, and footer");
 
     for (const link of visibleSocial) {
       assert.equal(link.target, "_blank", `Social link ${link.key} must open in a new tab`);
       assert.match(link.rel || "", /noopener/, `Social link ${link.key} must include rel=noopener`);
       if (link.key === "realtor.instagramUrl") {
-        assert.equal(link.href, "https://www.instagram.com/raquelvrealtor/");
+        assert.equal(link.href, "https://www.instagram.com/juanguzmanrealestatenj_pa/");
       } else if (link.key === "realtor.threadsUrl") {
-        assert.equal(link.href, "https://www.threads.com/@raquelvrealtor");
-      } else if (link.key === "realtor.tiktokUrl") {
-        assert.equal(link.href, "https://www.tiktok.com/@raquelvrealty");
+        assert.equal(link.href, "https://www.threads.com/@juanguzmanrealestatenj_pa");
       } else {
         assert.fail(`Unexpected visible social link: ${link.key}`);
       }
     }
 
-    // Unprovided Facebook link and missing phone/email contact links must be hidden
-    const fbLinks = socialLinks.filter((l) => l.key === "realtor.facebookGroupUrl");
-    assert.ok(fbLinks.length > 0 && fbLinks.every((l) => l.hidden), "Unprovided Facebook link must be hidden");
+    // Unprovided Facebook and TikTok links must be hidden
+    const unprovidedSocial = socialLinks.filter((l) =>
+      ["realtor.facebookGroupUrl", "realtor.tiktokUrl"].includes(l.key)
+    );
+    assert.ok(unprovidedSocial.length > 0 && unprovidedSocial.every((l) => l.hidden), "Unprovided social links must be hidden");
 
+    // Supplied phone and email links must be visible & clickable
     const contactStates = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll("[data-contact-link]")).map((el) => ({
-        key: el.getAttribute("data-contact-link"),
-        hidden: el.hasAttribute("hidden") || getComputedStyle(el).display === "none"
-      }));
+      return Array.from(document.querySelectorAll("[data-contact-link]")).map((el) => {
+        const anchor = el.tagName === "A" ? el : el.querySelector("a");
+        return {
+          key: el.getAttribute("data-contact-link"),
+          href: anchor ? anchor.getAttribute("href") : null,
+          hidden: el.hasAttribute("hidden") || getComputedStyle(el).display === "none"
+        };
+      });
     });
-    assert.ok(contactStates.length > 0 && contactStates.every((c) => c.hidden), "Missing phone and email links must be hidden");
+
+    const phoneContacts = contactStates.filter((c) => c.key === "realtor.phoneHref");
+    assert.ok(phoneContacts.length >= 3, "Expected phone links in utility bar, contact section, and footer");
+    assert.ok(phoneContacts.every((c) => !c.hidden && c.href === "tel:+16092518351"), "Phone links must be visible and clickable");
+
+    const emailContacts = contactStates.filter((c) => c.key === "realtor.emailHref");
+    assert.ok(emailContacts.length >= 3, "Expected email links in utility bar, contact section, and footer");
+    assert.ok(emailContacts.every((c) => !c.hidden && c.href === "mailto:juan.guzman.312385@exprealty.com"), "Email links must be visible and clickable");
 
     const allHrefs = await page.evaluate(() =>
       Array.from(document.querySelectorAll("a[href]")).map((a) => a.getAttribute("href"))
@@ -239,14 +251,14 @@ test("Social media links point to real client profiles (new tab), hide unprovide
     assert.ok(desktopBox && desktopBox.width > 300 && desktopBox.height >= 260, "Desktop map must render with visible dimensions");
     assert.equal(
       await mapFrame.getAttribute("src"),
-      "https://maps.google.com/maps?q=North%20Phoenix%2C%20AZ&t=&z=11&ie=UTF8&iwloc=&output=embed"
+      "https://maps.google.com/maps?q=New%20Jersey%20%26%20Pennsylvania&t=&z=11&ie=UTF8&iwloc=&output=embed"
     );
 
     const fallbackLink = page.locator("#mapFallbackLink");
     await fallbackLink.waitFor({ state: "visible" });
     assert.equal(
       await fallbackLink.getAttribute("href"),
-      "https://www.google.com/maps/dir/?api=1&destination=North%20Phoenix%2C%20AZ"
+      "https://www.google.com/maps/dir/?api=1&destination=New%20Jersey%20%26%20Pennsylvania"
     );
     assert.equal(await fallbackLink.getAttribute("target"), "_blank");
     await desktopCtx.close();

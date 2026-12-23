@@ -7,41 +7,40 @@
 
 window.ESTATELY_CONFIG = {
   brand: {
-    name: "Raquel | Real Estate",
-    tagline: "Veterans · New Construction · Relocation",
-    brokerage: "",
+    name: "Juan Guzman | Real Estate",
+    tagline: "Licensed NJ & PA Realtor® · eXp Realty",
+    brokerage: "eXp Realty",
     license: "",
-    regionLabel: "North Phoenix & Northwest Valley, AZ",
-    mapLocation: "North Phoenix, AZ",
+    regionLabel: "New Jersey & Pennsylvania",
+    mapLocation: "New Jersey & Pennsylvania",
     copyrightYear: "2026"
   },
   realtor: {
-    fullName: "Raquel",
-    firstName: "Raquel",
-    title: "Northwest Valley & North Phoenix Realtor",
-    statsLine: "North Phoenix & Northwest Valley, AZ · Veterans, New Construction & Relocation",
+    fullName: "Juan Guzman",
+    firstName: "Juan",
+    title: "Licensed NJ & PA Realtor®",
+    statsLine: "Licensed NJ & PA Realtor® · eXp Realty",
     license: "",
-    phoneDisplay: "",
-    phoneHref: "",
+    phoneDisplay: "609-251-8351",
+    phoneHref: "tel:+16092518351",
     officePhoneDisplay: "",
     officePhoneHref: "",
-    email: "",
-    emailHref: "",
-    bookingUrl: "https://linktr.ee/raquelvrealty",
-    instagramHandle: "@raquelvrealtor",
-    instagramUrl: "https://www.instagram.com/raquelvrealtor/",
-    threadsHandle: "@raquelvrealtor",
-    threadsUrl: "https://www.threads.com/@raquelvrealtor",
+    email: "juan.guzman.312385@exprealty.com",
+    emailHref: "mailto:juan.guzman.312385@exprealty.com",
+    instagramHandle: "@juanguzmanrealestatenj_pa",
+    instagramUrl: "https://www.instagram.com/juanguzmanrealestatenj_pa/",
+    threadsHandle: "@juanguzmanrealestatenj_pa",
+    threadsUrl: "https://www.threads.com/@juanguzmanrealestatenj_pa",
     facebookGroupUrl: "",
     linkedinUrl: "",
     youtubeUrl: "",
-    tiktokHandle: "@raquelvrealty",
-    tiktokUrl: "https://www.tiktok.com/@raquelvrealty"
+    tiktokHandle: "",
+    tiktokUrl: ""
   },
   photography: {
     heroPortrait: {
-      src: "assets/raquel.jpg",
-      alt: "Raquel, Northwest Valley & North Phoenix Realtor"
+      src: "assets/juan-guzman.jpg",
+      alt: "Juan Guzman, Licensed NJ & PA Realtor® with eXp Realty"
     },
     heroBackdrop: {
       src: "assets/hero-home-bg.jpg",
@@ -52,19 +51,19 @@ window.ESTATELY_CONFIG = {
       alt: "Bright open-concept living room and kitchen island bathed in afternoon sunlight"
     },
     aboutPortrait: {
-      src: "assets/raquel.jpg",
-      alt: "Raquel, Northwest Valley & North Phoenix Realtor"
+      src: "assets/juan-guzman.jpg",
+      alt: "Juan Guzman, Licensed NJ & PA Realtor® with eXp Realty"
     }
   },
   buyerGuide: {
-    title: "The North Phoenix & Northwest Valley Home Buyer's Guide",
+    title: "The NJ & PA Home Buyer's Guide",
     pages: [
       {
         label: "Page 1 of 12",
         heading: "Before you ever tour a house",
-        body: "How to set a comfortable monthly payment, compare VA and conventional loan options, and get a true pre-approval letter that gives sellers and builders confidence from day one.",
+        body: "How to set a comfortable monthly payment, compare local loan options, and get a true pre-approval letter that gives sellers confidence from day one.",
         bullets: [
-          "Monthly budget worksheet including taxes, insurance, and HOA fees",
+          "Monthly budget worksheet including property taxes, insurance, and HOA fees",
           "Questions to ask a local lender before locking a rate",
           "What to keep untouched in your bank accounts"
         ]
@@ -72,11 +71,11 @@ window.ESTATELY_CONFIG = {
       {
         label: "Page 5 of 12",
         heading: "Walking a home with clear eyes",
-        body: "Paint and light fixtures are easy to change. Floor plan flow, desert sun exposure, roof age, HVAC condition, builder incentives, and neighborhood resale matter far more.",
+        body: "Paint and light fixtures are easy to change. Floor plan flow, natural light, roof age, HVAC condition, and neighborhood resale matter far more.",
         bullets: [
-          "Room-by-room walkthrough checklist for resale and new construction",
+          "Room-by-room walkthrough checklist for busy showings",
           "Red flags vs. simple weekend fixes",
-          "How Arizona inspections, builder walkthroughs, and contingencies work"
+          "How NJ attorney review, PA inspections, and contingencies work"
         ]
       },
       {
@@ -86,94 +85,94 @@ window.ESTATELY_CONFIG = {
         bullets: [
           "Inspection, repair negotiations, and appraisal checkpoints",
           "Final walk-through list before closing day",
-          "Utility transfer and Arizona relocation-week reminders"
+          "Utility transfer and moving-week reminders"
         ]
       }
     ]
   },
   localGuide: {
-    title: "The North Phoenix & Northwest Valley Weekend Guide",
+    title: "The NJ & PA Weekend Guide",
     pages: [
       {
-        label: "Part 1 · Coffee & Desert Trails",
-        heading: "Saturday mornings in North Phoenix & the Northwest Valley",
-        body: "Favorite local coffee roasters, scenic Sonoran desert hikes, and family parks across North Phoenix, Peoria, Glendale, Surprise, and Anthem.",
+        label: "Part 1 · Coffee & Morning Walks",
+        heading: "Saturday mornings across NJ & PA",
+        body: "Favorite local coffee roasters, Delaware River trails, and tree-lined parks across Central & South New Jersey and Eastern Pennsylvania.",
         bullets: [
-          "Morning hikes along the Sonoran Preserve and White Tank trails",
-          "Local coffee shops and bakeries worth the weekend stop",
-          "Community farmers' markets and neighborhood parks"
+          "Morning walks along riverfront paths and regional parks",
+          "Local bakeries and coffee shops worth the weekend stop",
+          "Neighborhood farmers' markets and local artisan stalls"
         ]
       },
       {
         label: "Part 2 · Dining & Local Shops",
-        heading: "Easy weeknight spots and sunlit patios",
-        body: "Neighborhood restaurants where families feel welcome, shopping districts like Desert Ridge and Arrowhead, and patios built for Arizona evenings.",
+        heading: "Easy weeknight spots and downtown streets",
+        body: "Neighborhood restaurants where families feel welcome, independent shops, and walkable town centers across NJ and PA.",
         bullets: [
-          "Desert Ridge, Norterra, and Westgate dining and patios",
-          "Local shops and neighborhood favorites across the Northwest Valley",
-          "Family-friendly outings under the Arizona sun"
+          "Downtown dining, cafes, and seasonal patios",
+          "Local shops from Princeton and Cherry Hill to Philadelphia and Bucks County",
+          "Family-friendly outings across both sides of the river"
         ]
       },
       {
         label: "Part 3 · Seasonal Calendar",
         heading: "Events worth putting on the fridge",
-        body: "Spring training baseball, outdoor art markets, desert wildflower season, and community traditions across North Phoenix and the Northwest Valley.",
+        body: "Spring street fairs, summer shore and river days, autumn foliage drives, and community traditions across New Jersey and Pennsylvania.",
         bullets: [
-          "Spring training games in Peoria, Glendale, and Surprise",
-          "Fall and winter outdoor markets and arts festivals",
-          "Holiday lights and neighborhood gatherings"
+          "Spring and fall outdoor markets and arts festivals",
+          "Parks, trails, and weekend day trips across NJ & PA",
+          "Holiday lights, parades, and neighborhood gatherings"
         ]
       }
     ]
   },
   communities: [
     {
-      id: "north-phoenix",
-      name: "North Phoenix & Desert Ridge",
-      county: "Maricopa County · Loop 101 & I-17",
-      summary: "Master-planned desert communities, vibrant shopping and dining at Desert Ridge and Norterra, scenic Sonoran Preserve trails, and strong resale appeal.",
-      commute: "Direct Loop 101 & I-17 access · 25 min to Sky Harbor",
-      feel: "Vibrant, scenic, well-connected",
+      id: "princeton-mercer",
+      name: "Princeton & Mercer County, NJ",
+      county: "Central New Jersey",
+      summary: "Walkable historic town centers, tree-lined residential streets, parks and trails, and convenient commuter rail access along the Northeast Corridor.",
+      commute: "NJ Transit & I-295 · Between NYC & Philadelphia",
+      feel: "Historic, vibrant, well-connected",
       mapX: 228,
       mapY: 176
     },
     {
-      id: "peoria",
-      name: "Peoria",
-      county: "Northwest Valley · Vistancia to Arrowhead",
-      summary: "Top-rated master-planned communities like Vistancia, newer construction options, Lake Pleasant recreation, and family-friendly parks.",
-      commute: "Loop 101 & Loop 303 access · Easy Luke AFB commute",
-      feel: "Modern, family-centered, outdoor-ready",
+      id: "cherry-hill-camden",
+      name: "Cherry Hill & Camden County, NJ",
+      county: "South Jersey",
+      summary: "Established neighborhoods, top shopping and dining corridors, community parks, and quick bridge access into Center City Philadelphia.",
+      commute: "15 min to Philadelphia · I-295, Route 70 & PATCO",
+      feel: "Suburban, convenient, family-centered",
       mapX: 170,
       mapY: 155
     },
     {
-      id: "glendale",
-      name: "Glendale",
-      county: "Northwest Valley · Arrowhead & Westgate",
-      summary: "Established residential neighborhoods, Arrowhead Ranch amenities, entertainment at Westgate, and convenient commuter links across the Valley.",
-      commute: "Loop 101 & US-60 · Close to Luke AFB",
-      feel: "Lively, convenient, established",
+      id: "burlington-county",
+      name: "Burlington County, NJ",
+      county: "Mount Laurel, Moorestown & Marlton",
+      summary: "Spacious suburban homes, charming main streets, parks and recreation, and easy commuting across South Jersey and Eastern PA.",
+      commute: "NJ Turnpike & I-295 · 25 min to Philadelphia",
+      feel: "Spacious, welcoming, community-driven",
       mapX: 252,
       mapY: 210
     },
     {
-      id: "surprise",
-      name: "Surprise",
-      county: "Northwest Valley · Loop 303 Corridor",
-      summary: "Spacious newer homes, active new-construction communities, spring training baseball, and strong appeal for relocating families and military buyers.",
-      commute: "Loop 303 & US-60 · 15 min to Luke AFB",
-      feel: "Spacious, growing, welcoming",
+      id: "philadelphia",
+      name: "Philadelphia, PA",
+      county: "Greater Philadelphia",
+      summary: "Distinctive city neighborhoods, classic architecture, rich dining and culture, and strong appeal for homebuyers and sellers alike.",
+      commute: "SEPTA, I-95 & I-76 · Minutes from South Jersey bridges",
+      feel: "Energetic, historic, neighborhood-rich",
       mapX: 165,
       mapY: 260
     },
     {
-      id: "anthem",
-      name: "Anthem & Tramonto",
-      county: "North I-17 Corridor",
-      summary: "Resort-style master-planned living surrounded by desert mountain views, community centers, parks, and peaceful neighborhoods north of Phoenix.",
-      commute: "Direct I-17 access · North Valley gateway",
-      feel: "Peaceful, scenic, community-focused",
+      id: "bucks-county",
+      name: "Bucks County, PA",
+      county: "Newtown, Yardley & Langhorne",
+      summary: "Scenic river towns, charming residential neighborhoods, rolling parks, and easy commutes into both New Jersey and Philadelphia.",
+      commute: "I-295 & Route 1 · Right across from Mercer County, NJ",
+      feel: "Scenic, charming, established",
       mapX: 292,
       mapY: 276
     }
